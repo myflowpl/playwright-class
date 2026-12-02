@@ -23,7 +23,11 @@
     "check:z5": "node scripts/check.mjs z5",
     "check:z6": "node scripts/check.mjs z6",
     "check:z7": "node scripts/check.mjs z7",
-    "check:z8": "node scripts/check.mjs z8"
+    "check:z8": "node scripts/check.mjs z8",
+    "check:b1": "node scripts/check.mjs b1",
+    "check:b2": "node scripts/check.mjs b2",
+    "check:b3": "node scripts/check.mjs b3",
+    "check:b4": "node scripts/check.mjs b4"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2"

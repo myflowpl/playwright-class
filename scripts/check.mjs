@@ -1,9 +1,9 @@
 // Kontrola lotu: sprawdza, czy Twoje testy działają i czy naprawdę coś wykrywają.
 // 1) uruchamia testy na Księgarni bez usterek - mają przejść,
 // 2) włącza po kolei usterki z lekcji - przy każdej przynajmniej jeden test ma się wywalić.
-// Aplikacja musi działać (npm run app w drugim terminalu). Uruchom: npm run check:p1   (p1 ... p7)
+// Aplikacja musi działać (npm run app w drugim terminalu). Uruchom: npm run check:p1   (p1 ... p7, z1 ... z8, b1 ... b4)
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BUGS } from './bugs.mjs';
@@ -29,6 +29,8 @@ Object.assign(LESSONS, {
   z7: [...P, 'rabat', 'wyglad', 'faktura', 'import', 'api'],
   z8: [...P, 'rabat', 'wyglad', 'faktura', 'import', 'api', 'sesja'],
 });
+// moduł 5: te same usterki co na końcu modułu 4, dochodzą sprawdzenia projektu
+for (const b of ['b1', 'b2', 'b3', 'b4']) LESSONS[b] = LESSONS.z8;
 
 const lesson = process.argv[2];
 const base = process.env.APP_URL ?? `http://localhost:${process.env.PORT ?? 3000}`;
@@ -37,7 +39,7 @@ if (!LESSONS[lesson]) {
   process.exit(2);
 }
 
-// skrypt `npm test` dochodzi w module JavaScript (J1); kto zaczął od Playwrighta, dostaje go tutaj
+// skrypt `npm test` dochodzi w lekcji P1; kto go pominął, dostaje go tutaj
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 if (!pkg.scripts?.test) {
   pkg.scripts = { ...pkg.scripts, test: 'playwright test' };
@@ -67,7 +69,7 @@ async function setBugs(bugs) {
 /** Uruchamia testy uczestnika (reporter JSON, bez ponowień) i zwraca liczby testów. */
 function runTests() {
   // od modułu 4 Kontrola lotu uruchamia testy tylko w Chromium (połowa czasu; projekty zależne, np. setup, idą same)
-  const project = lesson.startsWith('z') ? ['--project=chromium'] : [];
+  const project = lesson.startsWith('z') || lesson.startsWith('b') ? ['--project=chromium'] : [];
   const r = spawnSync('npx', ['playwright', 'test', '--reporter=json', '--retries=0', '--workers=2', ...project], {
     encoding: 'utf8',
     shell: process.platform === 'win32',
@@ -97,14 +99,31 @@ if (lesson === 'p7') {
   ok('testy używają adresów względnych', full.length === 0, `pełny adres został w: ${full.join(', ')}`);
 }
 
-// moduł 4: sprawdzenia projektu (POM, dowody przy błędzie, raport JUnit)
-if (lesson.startsWith('z')) {
+// moduł 4 i 5: sprawdzenia projektu (POM, dowody przy błędzie, raport JUnit, fixtures, zmienne, lint)
+if (lesson.startsWith('z') || lesson.startsWith('b')) {
+  const cfgText = readFileSync('playwright.config.js', 'utf8');
   const { default: cfg } = await import(`${pathToFileURL(resolve('playwright.config.js')).href}?t=${Date.now()}`);
-  const specs = readdirSync('tests', { recursive: true }).filter((f) => String(f).endsWith('.spec.js')).map((f) => readFileSync(join('tests', String(f)), 'utf8'));
-  const n = Number(lesson.slice(1));
+  const files = readdirSync('tests', { recursive: true }).map(String).filter((f) => f.endsWith('.js'));
+  const specs = files.filter((f) => f.endsWith('.spec.js')).map((f) => readFileSync(join('tests', f), 'utf8'));
+  const all = files.map((f) => readFileSync(join('tests', f), 'utf8'));
+  // b1 ... b4 = po całym module 4
+  const n = lesson.startsWith('z') ? Number(lesson.slice(1)) : 8;
+  const b = lesson.startsWith('b') ? Number(lesson.slice(1)) : 0;
   if (n >= 1) ok('testy korzystają z klas stron (pages/)', specs.some((t) => t.includes('/pages/')), 'zaimportuj klasę z pages/ w teście, np. KatalogPage');
   if (n >= 2) ok('przy błędzie zostają zrzut, film i trace', Boolean(cfg.use?.screenshot && cfg.use?.video && cfg.use?.trace), 'ustaw screenshot, video i trace w use w playwright.config.js');
   if (n >= 5) ok('raport JUnit dla CI', JSON.stringify(cfg.reporter ?? '').includes('junit'), 'dodaj reporter junit w playwright.config.js');
+  if (b >= 1) ok('testy korzystają z własnych fixtures (fixtures.js)', specs.some((t) => /from '\.\/fixtures\.js'/.test(t)), "zaimportuj test z './fixtures.js' w teście koszyka");
+  if (b >= 2) {
+    const secret = files.filter((f, i) => /'(klient|admin)123'/.test(all[i]));
+    ok('hasła nie są zapisane w testach', secret.length === 0, `hasło zostało w: ${secret.join(', ')} - użyj process.env`);
+    ok('wzór ustawień w .env.example', existsSync('.env.example'), 'utwórz plik .env.example z nazwami zmiennych');
+    ok('plik .env z hasłami istnieje', existsSync('.env'), 'skopiuj .env.example jako .env');
+    ok('adres Księgarni ze zmiennej BASE_URL', cfgText.includes('process.env.BASE_URL'), 'ustaw baseURL na process.env.BASE_URL ?? ... w playwright.config.js');
+  }
+  if (b >= 3) {
+    const lint = spawnSync('npm', ['run', '-s', 'lint'], { encoding: 'utf8', shell: process.platform === 'win32' });
+    ok('npm run lint bez błędów', lint.status === 0, ((lint.stdout || '') + (lint.stderr || '')).trim().split('\n').slice(0, 8).join('\n'));
+  }
 }
 
 try {
