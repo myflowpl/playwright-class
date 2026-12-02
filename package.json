@@ -15,7 +15,15 @@
     "check:p4": "node scripts/check.mjs p4",
     "check:p5": "node scripts/check.mjs p5",
     "check:p6": "node scripts/check.mjs p6",
-    "check:p7": "node scripts/check.mjs p7"
+    "check:p7": "node scripts/check.mjs p7",
+    "check:z1": "node scripts/check.mjs z1",
+    "check:z2": "node scripts/check.mjs z2",
+    "check:z3": "node scripts/check.mjs z3",
+    "check:z4": "node scripts/check.mjs z4",
+    "check:z5": "node scripts/check.mjs z5",
+    "check:z6": "node scripts/check.mjs z6",
+    "check:z7": "node scripts/check.mjs z7",
+    "check:z8": "node scripts/check.mjs z8"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2"
