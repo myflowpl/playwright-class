@@ -109,7 +109,8 @@ if (lesson.startsWith('z') || lesson.startsWith('b')) {
   // b1 ... b4 = po całym module 4
   const n = lesson.startsWith('z') ? Number(lesson.slice(1)) : 8;
   const b = lesson.startsWith('b') ? Number(lesson.slice(1)) : 0;
-  if (n >= 1) ok('testy korzystają z klas stron (pages/)', specs.some((t) => t.includes('/pages/')), 'zaimportuj klasę z pages/ w teście, np. KatalogPage');
+  // klasy stron mogą przyjść przez fixtures.js (moduł 5), więc patrzymy na wszystkie pliki w tests/
+  if (n >= 1) ok('testy korzystają z klas stron (pages/)', all.some((t) => t.includes('/pages/')), 'zaimportuj klasę z pages/ w teście, np. KatalogPage');
   if (n >= 2) ok('przy błędzie zostają zrzut, film i trace', Boolean(cfg.use?.screenshot && cfg.use?.video && cfg.use?.trace), 'ustaw screenshot, video i trace w use w playwright.config.js');
   if (n >= 5) ok('raport JUnit dla CI', JSON.stringify(cfg.reporter ?? '').includes('junit'), 'dodaj reporter junit w playwright.config.js');
   if (b >= 1) ok('testy korzystają z własnych fixtures (fixtures.js)', specs.some((t) => /from '\.\/fixtures\.js'/.test(t)), "zaimportuj test z './fixtures.js' w teście koszyka");
