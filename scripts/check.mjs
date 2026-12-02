@@ -18,6 +18,17 @@ const LESSONS = {
   p6: ['licznik', 'filtr', 'szukaj', 'walidacja', 'suma', 'platnosc', 'usun'],
   p7: ['licznik', 'filtr', 'szukaj', 'walidacja', 'suma', 'platnosc', 'usun'],
 };
+const P = LESSONS.p7;
+Object.assign(LESSONS, {
+  z1: [...P, 'rabat'],
+  z2: [...P, 'rabat'],
+  z3: [...P, 'rabat', 'wyglad'],
+  z4: [...P, 'rabat', 'wyglad'],
+  z5: [...P, 'rabat', 'wyglad'],
+  z6: [...P, 'rabat', 'wyglad', 'faktura', 'import'],
+  z7: [...P, 'rabat', 'wyglad', 'faktura', 'import', 'api'],
+  z8: [...P, 'rabat', 'wyglad', 'faktura', 'import', 'api', 'sesja'],
+});
 
 const lesson = process.argv[2];
 const base = process.env.APP_URL ?? `http://localhost:${process.env.PORT ?? 3000}`;
@@ -55,7 +66,9 @@ async function setBugs(bugs) {
 
 /** Uruchamia testy uczestnika (reporter JSON, bez ponowień) i zwraca liczby testów. */
 function runTests() {
-  const r = spawnSync('npx', ['playwright', 'test', '--reporter=json', '--retries=0', '--workers=2'], {
+  // od modułu 4 Kontrola lotu uruchamia testy tylko w Chromium (połowa czasu; projekty zależne, np. setup, idą same)
+  const project = lesson.startsWith('z') ? ['--project=chromium'] : [];
+  const r = spawnSync('npx', ['playwright', 'test', '--reporter=json', '--retries=0', '--workers=2', ...project], {
     encoding: 'utf8',
     shell: process.platform === 'win32',
     maxBuffer: 64 * 1024 * 1024,
@@ -82,6 +95,16 @@ if (lesson === 'p7') {
   ok('testy działają w dwóch przeglądarkach', (cfg.projects?.length ?? 0) >= 2, 'dodaj drugi projekt (np. firefox) w projects');
   const full = readdirSync('tests').filter((f) => f.endsWith('.spec.js') && readFileSync(join('tests', f), 'utf8').includes('http://localhost:'));
   ok('testy używają adresów względnych', full.length === 0, `pełny adres został w: ${full.join(', ')}`);
+}
+
+// moduł 4: sprawdzenia projektu (POM, dowody przy błędzie, raport JUnit)
+if (lesson.startsWith('z')) {
+  const { default: cfg } = await import(`${pathToFileURL(resolve('playwright.config.js')).href}?t=${Date.now()}`);
+  const specs = readdirSync('tests', { recursive: true }).filter((f) => String(f).endsWith('.spec.js')).map((f) => readFileSync(join('tests', String(f)), 'utf8'));
+  const n = Number(lesson.slice(1));
+  if (n >= 1) ok('testy korzystają z klas stron (pages/)', specs.some((t) => t.includes('/pages/')), 'zaimportuj klasę z pages/ w teście, np. KatalogPage');
+  if (n >= 2) ok('przy błędzie zostają zrzut, film i trace', Boolean(cfg.use?.screenshot && cfg.use?.video && cfg.use?.trace), 'ustaw screenshot, video i trace w use w playwright.config.js');
+  if (n >= 5) ok('raport JUnit dla CI', JSON.stringify(cfg.reporter ?? '').includes('junit'), 'dodaj reporter junit w playwright.config.js');
 }
 
 try {

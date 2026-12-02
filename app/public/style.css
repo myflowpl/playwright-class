@@ -47,3 +47,6 @@ iframe.payment { width: 100%; max-width: 420px; height: 130px; border: 1px dashe
 .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--tekst); color: #fff; padding: .75rem 1rem; border-radius: .5rem; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
 #order-form > button[type="submit"] { display: block; margin-top: 1rem; }
 .pay form { display: flex; align-items: flex-end; gap: .5rem; }
+
+/* usterka „wyglad” (Kontrola lotu Z3): zmienia tylko wygląd przycisku na karcie książki */
+.bug-wyglad .book button { background: #c2410c; border-radius: 0; }

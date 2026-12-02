@@ -12,4 +12,5 @@ export const BUGS = {
   import: 'import CSV gubi ostatni wiersz',
   sesja: 'strona konta wpuszcza niezalogowanego',
   api: 'pusta lista książek pokazuje błąd zamiast komunikatu „brak książek”',
+  wyglad: 'przycisk „Dodaj do koszyka” ma inny kolor (zmiana tylko wyglądu)',
 };

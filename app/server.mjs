@@ -17,13 +17,15 @@ let bugs = new Set((process.env.BUGS ?? '').split(',').map((b) => b.trim()).filt
 
 let books, orders, sessions, nextOrder;
 const users = JSON.parse(readFileSync(join(ROOT, 'data', 'users.json'), 'utf8'));
+// POST /api/reset przywraca katalog książek (np. po imporcie CSV); zamówienia i sesje zostają,
+// żeby test w trakcie (pobieranie faktury, zalogowany klient) nie stracił danych przez reset z innego testu
 function reset() {
   books = JSON.parse(readFileSync(join(ROOT, 'data', 'books.json'), 'utf8'));
-  orders = [];
-  sessions = new Map();
-  nextOrder = 1001;
 }
 reset();
+orders = [];
+sessions = new Map();
+nextOrder = 1001;
 
 const DELIVERY = { kurier: 15, paczkomat: 10, odbior: 0 };
 const DISCOUNTS = { CZYTAM10: 0.1 };

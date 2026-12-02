@@ -1,6 +1,7 @@
 // Księgarnia: wspólny skrypt wszystkich stron. Strona wybiera swoją część atrybutem <body data-page="...">.
 // window.BUGS (z /bugs.js) - włączone usterki do Kontroli lotu; zwykle pusty zbiór.
 const BUGS = window.BUGS ?? new Set();
+if (BUGS.has('wyglad')) document.documentElement.classList.add('bug-wyglad');
 const $ = (sel, el = document) => el.querySelector(sel);
 const zl = (n) => `${n.toFixed(2).replace('.', ',')} zł`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
