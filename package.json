@@ -1,0 +1,23 @@
+{
+  "name": "playwright-class",
+  "version": "1.0.0",
+  "description": "Szkolenie Playwright: Księgarnia (aplikacja do testowania) i projekt testów",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "app": "node app/server.mjs",
+    "check:p1": "node scripts/check.mjs p1",
+    "check:p2": "node scripts/check.mjs p2",
+    "check:p3": "node scripts/check.mjs p3",
+    "check:p4": "node scripts/check.mjs p4",
+    "check:p5": "node scripts/check.mjs p5",
+    "check:p6": "node scripts/check.mjs p6",
+    "check:p7": "node scripts/check.mjs p7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

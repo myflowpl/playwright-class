@@ -1,0 +1,22 @@
+[
+  { "id": 1, "title": "Smok z ulicy Lipowej", "author": "Anna Wiśniewska", "category": "Fantastyka", "price": 39.9, "description": "Mały smok zamieszkuje w kamienicy i próbuje nie podpalić sąsiadów." },
+  { "id": 2, "title": "Mapa siedmiu wysp", "author": "Tomasz Kowal", "category": "Fantastyka", "price": 44.5, "description": "Wyprawa po archipelagu, którego nie ma na żadnej mapie." },
+  { "id": 3, "title": "Zegarmistrz czasu", "author": "Ewa Nowicka", "category": "Fantastyka", "price": 52.0, "description": "Zegarmistrz naprawia zegary, które cofają czas o jedną minutę." },
+  { "id": 4, "title": "Ostatni portal", "author": "Marek Zieliński", "category": "Fantastyka", "price": 36.0, "description": "Portal między światami zamyka się na zawsze o północy." },
+  { "id": 5, "title": "Królowa szronu", "author": "Anna Wiśniewska", "category": "Fantastyka", "price": 48.9, "description": "Zima, która nie chce się skończyć, i ktoś, kto wie dlaczego." },
+  { "id": 6, "title": "Cisza na peronie", "author": "Piotr Lewandowski", "category": "Kryminał", "price": 42.0, "description": "Zaginięcie na stacji, na której nie zatrzymuje się żaden pociąg." },
+  { "id": 7, "title": "Trzy klucze", "author": "Joanna Mazur", "category": "Kryminał", "price": 38.5, "description": "Trzy klucze, trzy zamki i jeden świadek, który nic nie widział." },
+  { "id": 8, "title": "Sprawa zielonego parasola", "author": "Piotr Lewandowski", "category": "Kryminał", "price": 29.9, "description": "Komisarz Nowak i parasol pozostawiony na miejscu zbrodni." },
+  { "id": 9, "title": "Noc w archiwum", "author": "Katarzyna Wójcik", "category": "Kryminał", "price": 45.0, "description": "Archiwistka znajduje akta sprawy, która nigdy się nie wydarzyła." },
+  { "id": 10, "title": "Alibi z kawą", "author": "Joanna Mazur", "category": "Kryminał", "price": 33.0, "description": "Każdy podejrzany ma alibi, ale tylko jeden pije kawę bez cukru." },
+  { "id": 11, "title": "Kot w butach i inne bajki", "author": "Opracowanie zbiorowe", "category": "Dla dzieci", "price": 24.9, "description": "Klasyczne bajki w nowym wydaniu z kolorowymi ilustracjami." },
+  { "id": 12, "title": "Jeżyk szuka domu", "author": "Maria Kaczmarek", "category": "Dla dzieci", "price": 19.9, "description": "Mały jeż wędruje przez las i szuka miejsca na zimę." },
+  { "id": 13, "title": "Rakieta z kartonu", "author": "Jan Pawlak", "category": "Dla dzieci", "price": 27.5, "description": "Dwoje rodzeństwa buduje rakietę i leci na Księżyc - prawie." },
+  { "id": 14, "title": "Dlaczego niebo jest niebieskie", "author": "Maria Kaczmarek", "category": "Dla dzieci", "price": 31.0, "description": "Sto pytań małego odkrywcy i proste odpowiedzi." },
+  { "id": 15, "title": "Przygody kropli wody", "author": "Jan Pawlak", "category": "Dla dzieci", "price": 22.0, "description": "Podróż kropli od chmury do morza i z powrotem." },
+  { "id": 16, "title": "Testowanie bez tajemnic", "author": "Agnieszka Dąbrowska", "category": "Poradniki", "price": 59.0, "description": "Praktyczny przewodnik po testowaniu oprogramowania dla początkujących." },
+  { "id": 17, "title": "Kuchnia w 15 minut", "author": "Robert Szymański", "category": "Poradniki", "price": 34.9, "description": "Szybkie przepisy na każdy dzień tygodnia." },
+  { "id": 18, "title": "Ogród na balkonie", "author": "Beata Wróbel", "category": "Poradniki", "price": 29.0, "description": "Zioła, pomidory i kwiaty na dwóch metrach kwadratowych." },
+  { "id": 19, "title": "Spokojna głowa", "author": "Agnieszka Dąbrowska", "category": "Poradniki", "price": 41.5, "description": "Jak planować dzień, żeby nie planować go za bardzo." },
+  { "id": 20, "title": "Rower od podstaw", "author": "Robert Szymański", "category": "Poradniki", "price": 37.0, "description": "Naprawy, regulacje i przygotowanie roweru do sezonu." }
+]

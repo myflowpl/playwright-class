@@ -1,0 +1,4 @@
+[
+  { "email": "klient@ksiegarnia.example", "password": "klient123", "name": "Ola Klient", "role": "klient" },
+  { "email": "admin@ksiegarnia.example", "password": "admin123", "name": "Administrator", "role": "admin" }
+]

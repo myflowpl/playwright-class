@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Płatność</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/bugs.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body data-page="platnosc">
+<main class="pay">
+  <form id="pay-form">
+    <label>Numer karty <input id="card" inputmode="numeric" placeholder="4242 4242 4242 4242"></label>
+    <button type="submit">Zapłać</button>
+  </form>
+  <p id="pay-msg" role="status"></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Księgarnia</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/bugs.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body data-page="katalog">
+<main>
+  <h1>Katalog</h1>
+  <form id="search-form" class="filters" role="search">
+    <label>Szukaj <input type="search" id="q" placeholder="Tytuł lub autor"></label>
+    <button type="submit">Szukaj</button>
+    <label>Kategoria
+      <select id="category"><option value="">Wszystkie</option></select>
+    </label>
+    <label>Sortuj
+      <select id="sort">
+        <option value="">Domyślnie</option>
+        <option value="cena-rosnaco">Cena: od najniższej</option>
+        <option value="cena-malejaco">Cena: od najwyższej</option>
+        <option value="tytul">Tytuł: A-Z</option>
+      </select>
+    </label>
+  </form>
+  <p id="spinner" class="spinner" hidden>Ładowanie…</p>
+  <p id="results" data-testid="results-count"></p>
+  <ul id="book-list" class="books" aria-label="Książki"></ul>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
