@@ -3,7 +3,9 @@
 // 2) włącza po kolei usterki z lekcji - przy każdej przynajmniej jeden test ma się wywalić.
 // Aplikacja musi działać (npm run app w drugim terminalu). Uruchom: npm run check:p1   (p1 ... p7)
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { BUGS } from './bugs.mjs';
 
 /** Usterki, które mają wykryć testy po danej lekcji (łącznie z poprzednimi lekcjami modułu). */
@@ -71,6 +73,16 @@ function runTests() {
 
 const restore = () => setBugs([]).catch(() => {});
 process.on('SIGINT', async () => { await restore(); process.exit(130); });
+
+// P7: konfiguracja projektu (baseURL, webServer, adresy względne w testach, druga przeglądarka)
+if (lesson === 'p7') {
+  const { default: cfg } = await import(`${pathToFileURL(resolve('playwright.config.js')).href}?t=${Date.now()}`);
+  ok('konfiguracja ma baseURL', Boolean(cfg.use?.baseURL), 'dopisz use: { baseURL: ... } w playwright.config.js');
+  ok('konfiguracja uruchamia Księgarnię (webServer)', Boolean(cfg.webServer), 'dopisz webServer w playwright.config.js');
+  ok('testy działają w dwóch przeglądarkach', (cfg.projects?.length ?? 0) >= 2, 'dodaj drugi projekt (np. firefox) w projects');
+  const full = readdirSync('tests').filter((f) => f.endsWith('.spec.js') && readFileSync(join('tests', f), 'utf8').includes('http://localhost:'));
+  ok('testy używają adresów względnych', full.length === 0, `pełny adres został w: ${full.join(', ')}`);
+}
 
 try {
   await setBugs([]);
