@@ -3,6 +3,7 @@
 // 2) włącza po kolei usterki z lekcji - przy każdej przynajmniej jeden test ma się wywalić.
 // Aplikacja musi działać (npm run app w drugim terminalu). Uruchom: npm run check:p1   (p1 ... p7)
 import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { BUGS } from './bugs.mjs';
 
 /** Usterki, które mają wykryć testy po danej lekcji (łącznie z poprzednimi lekcjami modułu). */
@@ -21,6 +22,14 @@ const base = process.env.APP_URL ?? `http://localhost:${process.env.PORT ?? 3000
 if (!LESSONS[lesson]) {
   console.error(`Nieznana lekcja „${lesson ?? ''}”. Użyj np.: npm run check:p1`);
   process.exit(2);
+}
+
+// skrypt `npm test` dochodzi w module JavaScript (J1); kto zaczął od Playwrighta, dostaje go tutaj
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+if (!pkg.scripts?.test) {
+  pkg.scripts = { ...pkg.scripts, test: 'playwright test' };
+  writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+  console.log('ℹ dopisałem do package.json skrypt "test": "playwright test"');
 }
 
 let failed = 0;
