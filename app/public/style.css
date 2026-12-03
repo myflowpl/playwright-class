@@ -5,8 +5,10 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
 a { color: var(--link); }
 h1 { margin: 1rem 0; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.25rem; background: linear-gradient(90deg, var(--akcent-ciemny), #075985); }
+/* tło belki na całą szerokość, logo i menu w kolumnie treści (jak main: 960px z marginesem 1.25rem) */
+.top { display: flex; justify-content: space-between; align-items: center; padding: .75rem max(1.25rem, calc((100% - 960px) / 2 + 1.25rem)); background: linear-gradient(90deg, var(--akcent-ciemny), #075985); }
 .top a { color: #fff; text-decoration: none; margin-left: 1.25rem; }
+.top .logo, .top nav > a:first-child { margin-left: 0; }
 .top .logo { margin: 0; font-weight: 700; font-size: 1.2rem; }
 .badge { display: inline-block; min-width: 1.5em; padding: 0 .4em; border-radius: 1em; background: #fff; color: var(--akcent); font-weight: 700; text-align: center; }
 
