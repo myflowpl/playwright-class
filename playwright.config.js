@@ -9,6 +9,10 @@ export default defineConfig({
   // raport: lista w terminalu + raport HTML (npx playwright show-report)
   reporter: [['list'], ['html', { open: 'never' }]],
 
+  use: {
+    baseURL: 'http://localhost:3000',
+  },
+
   // w czym uruchamiamy testy
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
