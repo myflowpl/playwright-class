@@ -27,7 +27,8 @@
     "check:b1": "node scripts/check.mjs b1",
     "check:b2": "node scripts/check.mjs b2",
     "check:b3": "node scripts/check.mjs b3",
-    "check:b4": "node scripts/check.mjs b4"
+    "check:b4": "node scripts/check.mjs b4",
+    "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2"
