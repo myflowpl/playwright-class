@@ -6,8 +6,10 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('.', import.meta.url).pathname;
+// fileURLToPath, nie .pathname: na Windows .pathname daje „/C:/...” (ścieżka C:\C:\...), a spacje i polskie litery w ścieżce jako %20
+const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PUBLIC = join(ROOT, 'public');
 const PORT = Number(process.env.PORT ?? 3000);
 const DELAY = Number(process.env.DELAY ?? 500); // opóźnienie listy książek (ms): spinner i auto-czekanie
