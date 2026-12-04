@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('strona katalogu sie otwiera', async ({ page }) => { 
+test('strona katalogu sie otwiera', { tag: '@smoke'}, async ({ page }) => { 
 
     await page.goto('/');
 

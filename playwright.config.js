@@ -6,6 +6,10 @@ export default defineConfig({
   // gdzie są testy (pliki *.spec.js)
   testDir: './tests',
 
+  // testy z jednego pliku też idą równolegle; na serwerze CI dwa ponowienia, lokalnie żadnego
+  fullyParallel: true,
+  retries: process.env.CI ? 2 : 0,
+  
   // raport: lista w terminalu + raport HTML (npx playwright show-report)
   reporter: [['list'], ['html', { open: 'never' }]],
 
@@ -13,8 +17,17 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
   },
 
+  // Playwright sam uruchamia Księgarnię przed testami (albo używa już działającej)
+  webServer: {
+    command: 'npm run app',
+    url: 'http://localhost:3000',
+    reuseExistingServer: true,
+  },
+
+
   // w czym uruchamiamy testy
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
   ],
 });
