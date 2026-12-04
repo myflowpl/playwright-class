@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { wait } from './helpers';
 
 test('koszyk pokazuje dodane książki', async ({page}) => {
 
@@ -50,6 +51,12 @@ test('z koszyka przechodzimy do zamówienia', async ({ page }) => {
   // 2. domyślna dostawa jest zaznaczona
   await expect(page.getByRole('radio', {name: 'Kurier (15,00 zł)'})).toBeChecked()
 
+  // wroc do koszyka
+  await page.goBack();
+  await expect(page).toHaveURL(/koszyk\.html/);
+  await expect(page.getByRole('heading', { name: 'Koszyk' })).toBeVisible();
+
+  await wait(page);
 });
 
 test('pusty koszyk nie prowadzi do zamówienia', async ({ page }) => {
@@ -79,4 +86,39 @@ test('kod rabatowy obniża sumę o 10%', async ({ page }) => {
   await expect.soft(page.getByTestId('cart-total')).toHaveText('34,65 zł');
   await expect.soft(page.getByTestId('cart-count')).toHaveText('1');
 
+});
+
+test('„Anuluj” w potwierdzeniu zostawia książkę w koszyku', async ({ page }) => {
+  // koszyk z książką „Trzy klucze”
+  await page.goto('/');
+  await page.getByRole('listitem').filter({ hasText: 'Trzy klucze' }).getByRole('button', { name: 'Dodaj do koszyka' }).click();
+  await page.goto('/koszyk.html');
+
+  // 1. przed kliknięciem: sprawdź treść pytania i naciśnij „Anuluj”
+  page.once('dialog', async(dialog) => {
+    expect(dialog.message()).toContain('Trzy klucze');
+    await dialog.dismiss();
+  });
+
+  // usuń książkę
+  await page.getByRole('button', { name: 'Usuń' }).click();
+
+  // książka zostaje w koszyku
+  await expect(page.getByRole('cell', { name: 'Trzy klucze' })).toBeVisible();
+});
+
+test('„OK” w potwierdzeniu usuwa książkę z koszyka', async ({ page }) => {
+  // koszyk z książką „Trzy klucze”
+  await page.goto('/');
+  await page.getByRole('listitem').filter({ hasText: 'Trzy klucze' }).getByRole('button', { name: 'Dodaj do koszyka' }).click();
+  await page.goto('/koszyk.html');
+
+  // 2. przed kliknięciem: naciśnij „OK”
+  page.once('dialog', (dialog) => dialog.accept())
+
+  // usuń książkę
+  await page.getByRole('button', { name: 'Usuń' }).click();
+
+  // koszyk jest pusty
+  await expect(page.getByText('Koszyk jest pusty.')).toBeVisible();
 });
