@@ -57,7 +57,9 @@ test('pusty koszyk nie prowadzi do zamówienia', async ({ page }) => {
   await page.goto('/koszyk.html');
 
   // 3. komunikat widoczny, linku do zamówienia i licznika 1 nie ma
+  await expect(page.getByText('Koszyk jest pusty.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Przejdź do zamówienia' })).not.toBeVisible();
 
 
-  await expect(page.getByText('Ładowanie…')).toBeHidden();
+  await expect(page.getByTestId('cart-count')).not.toHaveText('1');
 });
