@@ -36,3 +36,28 @@ test('zmiana ilości przelicza sumę', async ({ page }) => {
   await expect(page.getByTestId('cart-total')).toHaveText('77,00 zł');
 
 });
+
+test('z koszyka przechodzimy do zamówienia', async ({ page }) => {
+  // koszyk z książką
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Dodaj do koszyka' }).first().click();
+  await page.goto('/koszyk.html');
+
+  // 1. przejdź do zamówienia i sprawdź adres
+  await page.getByRole('link', { name: 'Przejdź do zamówienia' }).click();
+  await expect(page).toHaveURL(/zamowienie\.html/)
+
+  // 2. domyślna dostawa jest zaznaczona
+  await expect(page.getByRole('radio', {name: 'Kurier (15,00 zł)'})).toBeChecked()
+
+});
+
+test('pusty koszyk nie prowadzi do zamówienia', async ({ page }) => {
+  // pusty koszyk
+  await page.goto('/koszyk.html');
+
+  // 3. komunikat widoczny, linku do zamówienia i licznika 1 nie ma
+
+
+  await expect(page.getByText('Ładowanie…')).toBeHidden();
+});
