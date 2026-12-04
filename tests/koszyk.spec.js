@@ -22,6 +22,23 @@ test.describe('Koszyk', () => {
     await expect(page.getByTestId('cart-total')).toHaveText('71,50 zł');
   });
 
+  test('zrzut koszyka', async ({ page }, testInfo) => {
+    // koszyk z książką „Trzy klucze”
+    const katalog = new KatalogPage(page);
+    await katalog.dodajDoKoszyka('Trzy klucze');
+    await page.goto('/koszyk.html');
+    await expect(page.getByRole('cell', { name: 'Trzy klucze' })).toBeVisible();
+
+    // 1. zrzut całej strony do pliku
+    await page.screenshot({ path: testInfo.outputPath('koszyk.png'), fullPage: true });
+
+    // 2. zrzut samego elementu
+    await page.getByRole('table').screenshot({ path: testInfo.outputPath('tabela.png') });
+
+    const zrzut = await page.getByRole('table').screenshot();
+    await testInfo.attach('tabela koszyka', { body: zrzut, contentType: 'image/png' });
+  });
+
   test('zmiana ilości przelicza sumę', async ({ page }) => {
     // koszyk z książką „Trzy klucze”
     await page.getByRole('listitem').filter({ hasText: 'Trzy klucze' }).getByRole('button', { name: 'Dodaj do koszyka' }).click();
@@ -69,7 +86,6 @@ test.describe('Koszyk', () => {
   });
 
   test('kod rabatowy obniża sumę o 10%', async ({ page }) => {
-
     const katalog = new KatalogPage(page);
     const koszyk = new KoszykPage(page);
     await katalog.dodajDoKoszyka('Trzy klucze');
@@ -113,20 +129,5 @@ test.describe('Koszyk', () => {
 
     // koszyk jest pusty
     await expect(page.getByText('Koszyk jest pusty.')).toBeVisible();
-  });
-
-
-  test('zrzut koszyka', async ({ page }, testInfo) => {
-    // koszyk z książką „Trzy klucze”
-    const katalog = new KatalogPage(page);
-    await katalog.dodajDoKoszyka('Trzy klucze');
-    await page.goto('/koszyk.html');
-    await expect(page.getByRole('cell', { name: 'Trzy klucze' })).toBeVisible();
-
-    // 1. zrzut całej strony do pliku
-    await page.screenshot({ path: testInfo.outputPath('koszyk.png'), fullPage: true });
-
-    // 2. zrzut samego elementu
-    await page.getByRole('table').screenshot({ path: testInfo.outputPath('tabela.png') });
   });
 });

@@ -15,6 +15,10 @@ export default defineConfig({
 
   use: {
     baseURL: 'http://localhost:3000',
+    // dowody, gdy test się wywali: zrzut, film i zapis przebiegu (trace) w test-results/
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure',
   },
 
   // Playwright sam uruchamia Księgarnię przed testami (albo używa już działającej)
