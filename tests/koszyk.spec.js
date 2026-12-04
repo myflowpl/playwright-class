@@ -63,3 +63,20 @@ test('pusty koszyk nie prowadzi do zamówienia', async ({ page }) => {
 
   await expect(page.getByTestId('cart-count')).not.toHaveText('1');
 });
+
+test('kod rabatowy obniża sumę o 10%', async ({ page }) => {
+  // koszyk z książką „Trzy klucze”
+  await page.goto('/');
+  await page.getByRole('listitem').filter({ hasText: 'Trzy klucze' }).getByRole('button', { name: 'Dodaj do koszyka' }).click();
+  await page.goto('/koszyk.html');
+
+  // 1. wpisz kod CZYTAM10 i zastosuj
+  await page.getByRole('textbox', {name: 'Kod rabatowy'}).fill('CZYTAM10');
+  await page.getByRole('button', { name: 'Zastosuj' }).click();
+
+  // 2. trzy sprawdzenia, które nie przerywają testu
+  await expect.soft(page.getByText('Rabat 10% naliczony.')).toBeVisible();
+  await expect.soft(page.getByTestId('cart-total')).toHaveText('34,65 zł');
+  await expect.soft(page.getByTestId('cart-count')).toHaveText('1');
+
+});
