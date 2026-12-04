@@ -59,6 +59,23 @@ test('filtr kategorii pokazuje tylko kryminały', async ({page}) => {
 });
 
 test('strict', async ({ page }) => {
-  await page.goto('http://localhost:3000/');
+  await page.goto('/');
   await page.getByRole('button', { name: 'Dodaj do koszyka' }).nth(2).click();
 });
+
+test('sortowanie po cenie zaczyna od najtanszej ksiazki', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByLabel('Sortuj', { name: 'Dodaj do koszyka' }).selectOption('Cena: od najniższej');
+
+  await expect(page.getByRole('listitem').first()).toContainText('Jeżyk szuka domu');
+});
+
+test('wyszukiwanie zatwierdzone klawiszem Enter', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel('Szukaj').pressSequentially('klucze');
+    await page.getByLabel('Szukaj').press('Enter');
+
+    await expect(page.getByTestId('results-count')).toHaveText('Znaleziono: 1');
+});
+
