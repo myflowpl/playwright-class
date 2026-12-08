@@ -1,16 +1,18 @@
 // Kontrola lotu: czy Twoje testy z lekcji wykrywają usterki Wyprawy. Uruchom: npm run kontrola 2.3
-// Wyprawa musi działać (npm start; adres z BASE_URL albo http://localhost:3000). Skrypt włącza w niej po kolei usterki lekcji,
-// za każdym razem uruchamia testy z plików lekcji i na koniec wyłącza usterki.
-import { spawnSync } from 'node:child_process';
+// Używa działającej Wyprawy (adres z BASE_URL albo http://localhost:3000), a gdy nie działa, sama ją uruchamia (npm start).
+// Włącza w niej po kolei usterki lekcji, za każdym razem uruchamia testy z plików lekcji i na koniec wyłącza usterki.
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { USTERKI } from './usterki.mjs';
 
 // pliki testów lekcji (i projekt z playwright.config.ts, w którym je uruchamiamy)
+// usterki: domyślnie te z app/usterki.mjs przypisane do lekcji; lekcja bez własnych sprawdza usterki poprzednich
 const LEKCJE = {
   '2.2': { pliki: ['tests/start.spec.ts'] },
   '2.3': { pliki: ['tests/pakowanie.spec.ts'] },
   '3.1': { pliki: ['tests/sklep.spec.ts'] },
-  '3.2': { pliki: ['tests/sklep.spec.ts'] },
+  '2.4': { pliki: ['tests/start.spec.ts', 'tests/pakowanie.spec.ts'], usterki: ['tytul', 'pakowanie'] },
+  '3.2': { pliki: ['tests/sklep.spec.ts'], usterki: ['szukaj', 'licznik', 'filtr'] },
   '3.3': { pliki: ['tests/koszyk.spec.ts'] },
   '4.1': { pliki: ['tests/koszyk.spec.ts'] },
   '4.2': { pliki: ['tests/zgloszenie.spec.ts', 'tests/sklep.spec.ts', 'tests/koszyk.spec.ts'] },
@@ -31,7 +33,10 @@ if (!lekcja) {
 }
 const ADRES = process.env.BASE_URL ?? 'http://localhost:3000';
 const projekt = lekcja.projekt ?? 'chromium';
-const usterki = Object.entries(USTERKI).filter(([, u]) => u.lekcja === nr);
+const usterki = lekcja.usterki
+  ? lekcja.usterki.map((id) => [id, USTERKI[id]])
+  : Object.entries(USTERKI).filter(([, u]) => u.lekcja === nr);
+let serwer; // Wyprawa uruchomiona przez kontrolę (gdy nie działała)
 
 const ok = (tekst) => console.log(`✓ ${tekst}`);
 function stop(tekst, rada) {
@@ -48,6 +53,14 @@ function playwright(...argumenty) {
     shell: process.platform === 'win32',
   });
   return { kod: wynik.status, wyjscie: `${wynik.stdout}${wynik.stderr}` };
+}
+
+async function dziala() {
+  try {
+    return (await fetch(`${ADRES}/api/usterki`)).ok;
+  } catch {
+    return false;
+  }
 }
 
 async function ustawUsterki(lista, proba = 1) {
@@ -69,10 +82,11 @@ async function kontrola() {
   const brak = lekcja.pliki.filter((p) => !existsSync(p));
   if (brak.length) return stop(`nie ma pliku ${brak.join(', ')}`, 'Utwórz plik według kroków lekcji i uruchom kontrolę ponownie.');
 
-  try {
-    await fetch(`${ADRES}/api/usterki`);
-  } catch {
-    return stop(`Wyprawa nie odpowiada pod ${ADRES}`, 'Uruchom ją w drugim terminalu: npm start');
+  if (!(await dziala())) {
+    if (process.env.BASE_URL) return stop(`Wyprawa nie odpowiada pod ${ADRES}`, 'Uruchom ją albo popraw BASE_URL.');
+    serwer = spawn('npm', ['start'], { stdio: 'ignore', shell: process.platform === 'win32' });
+    for (let i = 0; i < 60 && !(await dziala()); i++) await new Promise((r) => setTimeout(r, 250));
+    if (!(await dziala())) return stop('nie udało się uruchomić Wyprawy (npm start)', 'Uruchom ją sama w drugim terminalu: npm start');
   }
 
   const lista = playwright('--list');
@@ -102,12 +116,16 @@ async function kontrola() {
   console.log('\nWszystko się zgadza.');
 }
 
-process.on('SIGINT', async () => {
+async function sprzatnij() {
   await ustawUsterki([]).catch(() => {});
+  serwer?.kill();
+}
+process.on('SIGINT', async () => {
+  await sprzatnij();
   process.exit(130);
 });
 try {
   await kontrola();
 } finally {
-  await ustawUsterki([]).catch(() => {});
+  await sprzatnij();
 }
