@@ -6,3 +6,4 @@ playwright/.cache/
 .auth/
 .env
 .DS_Store
+app/dist/

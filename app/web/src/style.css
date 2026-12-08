@@ -24,7 +24,12 @@ label { display: inline-flex; flex-direction: column; gap: .2rem; font-size: .9r
 .miejsce { color: var(--szary); font-size: .9rem; margin: 0 0 .25rem; }
 .cena { font-weight: 700; margin: 0 0 .75rem; }
 .blad { color: var(--czerwony); }
+.pusto { color: var(--szary); }
+#root { min-height: 100vh; }
 .replika { background: #fff; border-radius: .6rem; padding: 1rem 1.5rem 1.5rem; max-width: 640px; }
 
 .toast { position: fixed; right: 1rem; bottom: 1rem; padding: .6rem 1rem; border-radius: .5rem; background: var(--akcent-ciemny); color: #fff; opacity: 0; transform: translateY(.5rem); transition: opacity .2s, transform .2s; pointer-events: none; }
 .toast.widoczny { opacity: 1; transform: none; }
+.pakowanie { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .4rem; max-width: 360px; }
+.pakowanie li { background: #fff; border-radius: .5rem; padding: .5rem .75rem; }
+label.check { flex-direction: row; align-items: center; gap: .5rem; color: var(--tekst); font-size: 1rem; }

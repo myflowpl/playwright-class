@@ -1,8 +1,9 @@
 // Usterki do Kontroli lotu: każda psuje jedną rzecz i ma opis jednym zdaniem.
-// Lekcja to miejsce, w którym test uczestnika ma ją złapać (mapa: spec/products/playwright/wyprawa.md w repo myflow).
+// „lekcja” to numer lekcji (moduł.lekcja), w której test uczestnika ma ją złapać; spis lekcji: spec/products/playwright/wyprawa.md w repo myflow.
 export const USTERKI = {
-  tytul: { lekcja: 'P1', opis: 'Strona główna ma roboczy tytuł „Strona startowa” zamiast „Wyprawa”.' },
-  szukaj: { lekcja: 'P2', opis: 'Wyszukiwarka w sklepie ignoruje wpisaną frazę i pokazuje wszystkie repliki.' },
-  licznik: { lekcja: 'P2', opis: 'Licznik koszyka w nagłówku nie rośnie po dodaniu repliki.' },
-  filtr: { lekcja: 'O1', opis: 'Filtr „Kontynent” w sklepie nic nie filtruje.' },
+  tytul: { lekcja: '2.2', opis: 'Strona główna ma roboczy tytuł „Strona startowa” zamiast „Wyprawa”.' },
+  pakowanie: { lekcja: '2.3', opis: 'Licznik „Spakowano” nie widzi rzeczy dodanych do listy pakowania.' },
+  szukaj: { lekcja: '3.1', opis: 'Wyszukiwarka w sklepie ignoruje wpisaną frazę i pokazuje wszystkie repliki.' },
+  licznik: { lekcja: '3.1', opis: 'Licznik koszyka w nagłówku nie rośnie po dodaniu repliki.' },
+  filtr: { lekcja: '3.1', opis: 'Filtr „Kontynent” w sklepie nic nie filtruje.' },
 };
