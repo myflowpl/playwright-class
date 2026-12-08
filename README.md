@@ -19,13 +19,13 @@ npx playwright test
 
 Bez Gita: pobierz paczkę ZIP (na GitHubie **Code → Download ZIP**), rozpakuj i wykonaj te same komendy od `npm install`.
 
-Ostatnia komenda uruchamia test instalki (sprawdza przeglądarkę i internet). Wyprawę uruchamiasz osobno: `npm run app`, a potem http://localhost:3000 w przeglądarce.
+Ostatnia komenda uruchamia test instalki (sprawdza przeglądarkę i internet). Wyprawę uruchamiasz osobno: `npm start`, a potem http://localhost:3000 w przeglądarce.
 
 ## Komendy
 
 | Komenda | Co robi |
 |---|---|
-| `npm run app` | uruchamia Wyprawę (port `PORT`, domyślnie 3000) |
+| `npm start` | uruchamia Wyprawę (port `PORT`, domyślnie 3000) |
 | `npm test` | wszystkie testy |
 | `npm run test:ui` | tryb UI |
 | `npm run report` | raport HTML ostatniego uruchomienia |
