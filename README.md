@@ -2,7 +2,7 @@
 
 Projekt do szkolenia „Automatyzacja testów funkcjonalnych aplikacji internetowych z użyciem Playwright/TypeScript”. Zawiera:
 
-* **Wyprawę** (`app/`) - aplikację, którą testujemy: sklep z replikami znalezisk (kolejne części dojdą przed szkoleniem),
+* **Wyprawę** (`app/`) - aplikację, którą testujemy: lista pakowania i sklep z replikami znalezisk (kolejne części dojdą przed szkoleniem),
 * **projekt testów** - `playwright.config.ts` i katalog `tests/`, w którym piszesz testy (na start jest w nim tylko test instalki).
 
 ## Start
@@ -19,7 +19,7 @@ npx playwright test
 
 Bez Gita: pobierz paczkę ZIP (na GitHubie **Code → Download ZIP**), rozpakuj i wykonaj te same komendy od `npm install`.
 
-Playwright sam uruchamia Wyprawę na czas testów (`webServer` w konfiguracji). Żeby ją obejrzeć w przeglądarce: `npm run app` i http://localhost:3000.
+Ostatnia komenda uruchamia test instalki (sprawdza przeglądarkę i internet). Wyprawę uruchamiasz osobno: `npm run app`, a potem http://localhost:3000 w przeglądarce.
 
 ## Komendy
 

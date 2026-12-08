@@ -1,24 +1,15 @@
-// Konfiguracja Playwright dla aplikacji Wyprawa.
-// Dokumentacja: https://playwright.dev/docs/test-configuration
+// Konfiguracja Playwright. Na start minimalna: adres Wyprawy (baseURL) i jej uruchamianie przez Playwrighta (webServer)
+// dołożymy na szkoleniu. Dokumentacja: https://playwright.dev/docs/test-configuration
 import { defineConfig, devices } from '@playwright/test';
 
-// BASE_URL wskazuje już uruchomioną Wyprawę (np. z usterką, scripts/usterki.mjs); bez niej Playwright sam uruchamia aplikację.
-const BASE_URL = process.env.BASE_URL;
-
 export default defineConfig({
+  // gdzie są testy
   testDir: './tests',
+
+  // raport: lista w terminalu + raport HTML (npx playwright show-report)
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: {
-    baseURL: BASE_URL ?? 'http://localhost:3000',
-    trace: 'on-first-retry',
-  },
-  webServer: BASE_URL
-    ? undefined
-    : {
-        command: 'npm run app',
-        url: 'http://localhost:3000',
-        reuseExistingServer: true,
-      },
+
+  // w czym uruchamiamy testy
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
