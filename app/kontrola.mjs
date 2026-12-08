@@ -103,6 +103,8 @@ async function kontrola() {
 
   await ustawUsterki([]);
   const czyste = playwright('--reporter=line');
+  if (czyste.kod !== 0 && czyste.wyjscie.includes("snapshot doesn't exist"))
+    return stop('brak wzorca zrzutu (pierwsze uruchomienie testu wizualnego)', `Utwórz wzorce: npx playwright test ${lekcja.pliki.join(' ')} --project=${projekt} --update-snapshots`);
   if (czyste.kod !== 0) return stop('testy nie przechodzą na Wyprawie bez usterek', `${czyste.wyjscie.trim()}\n\nNapraw testy, zanim sprawdzisz usterki.`);
   ok('testy przechodzą na Wyprawie bez usterek');
 
