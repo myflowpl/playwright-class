@@ -18,9 +18,11 @@ const INDEX = readFileSync(join(DIST, 'index.html'), 'utf8');
 
 // ---------- dane ----------
 
-let repliki;
+let repliki, zgloszenia, nastepneZgloszenie;
 function reset() {
   repliki = JSON.parse(readFileSync(join(ROOT, 'data', 'repliki.json'), 'utf8'));
+  zgloszenia = [];
+  nastepneZgloszenie = 1001;
 }
 reset();
 
@@ -71,6 +73,16 @@ app.get('/api/rabaty/:kod', (req, res) => {
   const kod = req.params.kod.toUpperCase();
   if (!RABATY[kod]) return res.status(404).json({ blad: 'Nieznany kod rabatowy' });
   res.json({ kod, procent: RABATY[kod] });
+});
+
+app.post('/api/zgloszenia', (req, res) => {
+  const { imie, email, rola, stanowisko, data, zgoda } = req.body ?? {};
+  if (!imie || !email || !rola || !stanowisko || !data || !zgoda) {
+    return res.status(400).json({ blad: 'Brakuje wymaganych pól' });
+  }
+  const zgloszenie = { numer: `ZG-${nastepneZgloszenie++}`, imie, email, rola, stanowisko, data };
+  zgloszenia.push(zgloszenie);
+  res.status(201).json(zgloszenie);
 });
 
 // narzędzia szkoleniowe

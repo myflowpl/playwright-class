@@ -8,5 +8,6 @@ export const USTERKI = {
   filtr: { lekcja: '3.1', opis: 'Filtr „Kontynent” w sklepie nic nie filtruje.' },
   suma: { lekcja: '4.1', opis: 'Suma koszyka pomija ilość: każda pozycja liczona raz.' },
   rabat: { lekcja: '4.1', opis: 'Kod rabatowy jest przyjęty, ale suma się nie zmienia.' },
+  walidacja: { lekcja: '4.2', opis: 'Formularz zgłoszenia przyjmuje e-mail bez znaku @: sprawdza tylko, czy pole nie jest puste.' },
   usun: { lekcja: '4.4', opis: 'Usunięcie z koszyka nie czeka na potwierdzenie: pozycja znika także po „Anuluj”.' },
 };

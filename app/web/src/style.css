@@ -43,3 +43,9 @@ button.drugorzedny { background: transparent; color: var(--link); border: 1px so
 .podsumowanie { max-width: 720px; text-align: right; }
 .podsumowanie p { margin: .25rem 0; }
 .suma { font-size: 1.25rem; font-weight: 700; }
+.formularz { display: flex; flex-direction: column; gap: .9rem; max-width: 420px; }
+.formularz label:not(.check) { color: var(--tekst); font-size: .95rem; }
+.formularz fieldset { border: 1px solid #d6c7b2; border-radius: .5rem; padding: .5rem 1rem .75rem; margin: 0; }
+.formularz legend { font-size: .95rem; padding: 0 .3rem; }
+.formularz [aria-invalid="true"] { border-color: var(--czerwony); }
+.blad-pola { color: var(--czerwony); font-size: .85rem; }

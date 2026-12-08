@@ -7,6 +7,7 @@ import { Pakowanie } from './strony/Pakowanie';
 import { Replika } from './strony/Replika';
 import { Sklep } from './strony/Sklep';
 import { Start } from './strony/Start';
+import { Zgloszenie } from './strony/Zgloszenie';
 
 /** Ustawia tytuł karty przeglądarki dla strony. */
 export function useTytul(tytul: string) {
@@ -25,6 +26,7 @@ function Naglowek() {
       <nav aria-label="Menu główne">
         <NavLink to="/pakowanie">Pakowanie</NavLink>
         <NavLink to="/sklep">Sklep</NavLink>
+        <NavLink to="/zgloszenie">Zgłoszenie</NavLink>
         <NavLink to="/koszyk">
           Koszyk <span className="badge" data-testid="cart-count">{liczba}</span>
         </NavLink>
@@ -55,6 +57,7 @@ export function App() {
           <Route path="/pakowanie" element={<Pakowanie />} />
           <Route path="/sklep" element={<Sklep />} />
           <Route path="/sklep/:slug" element={<Replika />} />
+          <Route path="/zgloszenie" element={<Zgloszenie />} />
           <Route path="/koszyk" element={<Koszyk />} />
           <Route path="*" element={<NieZnaleziono />} />
         </Routes>
