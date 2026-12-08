@@ -1,6 +1,6 @@
 // Wyprawa: aplikacja do ćwiczeń ze szkolenia Playwright.
 // Express: API JSON (/api/...) i zbudowany interfejs React (app/dist, budowany przy `npm install`).
-// Uruchom: npm run app   (port: PORT, domyślnie 3000; usterki: USTERKI=szukaj,licznik npm run app)
+// Uruchom: npm start   (port: PORT, domyślnie 3000; usterki: USTERKI=szukaj,licznik npm start)
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import express from 'express';

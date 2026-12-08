@@ -9,8 +9,8 @@
   },
   "scripts": {
     "postinstall": "vite build app/web --logLevel warn",
+    "start": "node app/server.mjs",
     "build": "vite build app/web",
-    "app": "node app/server.mjs",
     "dev": "vite app/web",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
