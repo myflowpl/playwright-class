@@ -1,0 +1,113 @@
+// Kontrola lotu: czy Twoje testy z lekcji wykrywają usterki Wyprawy. Uruchom: npm run kontrola 2.3
+// Wyprawa musi działać (npm start; adres z BASE_URL albo http://localhost:3000). Skrypt włącza w niej po kolei usterki lekcji,
+// za każdym razem uruchamia testy z plików lekcji i na koniec wyłącza usterki.
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { USTERKI } from './usterki.mjs';
+
+// pliki testów lekcji (i projekt z playwright.config.ts, w którym je uruchamiamy)
+const LEKCJE = {
+  '2.2': { pliki: ['tests/start.spec.ts'] },
+  '2.3': { pliki: ['tests/pakowanie.spec.ts'] },
+  '3.1': { pliki: ['tests/sklep.spec.ts'] },
+  '3.2': { pliki: ['tests/sklep.spec.ts'] },
+  '3.3': { pliki: ['tests/koszyk.spec.ts'] },
+  '4.1': { pliki: ['tests/koszyk.spec.ts'] },
+  '4.2': { pliki: ['tests/zgloszenie.spec.ts', 'tests/sklep.spec.ts', 'tests/koszyk.spec.ts'] },
+  '4.3': { pliki: ['tests/logowanie.spec.ts', 'tests/teren.spec.ts', 'tests/pracownia.spec.ts'] },
+  '4.4': { pliki: ['tests/wsparcie.spec.ts', 'tests/koszyk.spec.ts'] },
+  '4.5': { pliki: ['tests/sklep.spec.ts'] },
+  '4.6': { pliki: ['tests/teren.spec.ts', 'tests/pracownia.spec.ts'] },
+  '5.1': { pliki: ['tests/koszyk.spec.ts'] },
+  '5.2': { pliki: ['tests/naglowek.spec.ts'], projekt: 'telefon' },
+  '5.4': { pliki: ['tests/sklep.spec.ts', 'tests/zgloszenie.spec.ts'] },
+};
+
+const nr = process.argv[2];
+const lekcja = LEKCJE[nr];
+if (!lekcja) {
+  console.log(`Podaj numer lekcji z Kontrolą lotu, np. npm run kontrola 2.3 (są: ${Object.keys(LEKCJE).join(', ')}).`);
+  process.exit(1);
+}
+const ADRES = process.env.BASE_URL ?? 'http://localhost:3000';
+const projekt = lekcja.projekt ?? 'chromium';
+const usterki = Object.entries(USTERKI).filter(([, u]) => u.lekcja === nr);
+
+const ok = (tekst) => console.log(`✓ ${tekst}`);
+function stop(tekst, rada) {
+  console.log(`✗ ${tekst}`);
+  if (rada) console.log(`\n${rada}`);
+  process.exitCode = 1;
+}
+
+/** Uruchamia testy lekcji; zwraca { kod, wyjscie }. */
+function playwright(...argumenty) {
+  const wynik = spawnSync('npx', ['playwright', 'test', ...lekcja.pliki, `--project=${projekt}`, '--retries=0', ...argumenty], {
+    encoding: 'utf8',
+    env: { ...process.env, BASE_URL: ADRES },
+    shell: process.platform === 'win32',
+  });
+  return { kod: wynik.status, wyjscie: `${wynik.stdout}${wynik.stderr}` };
+}
+
+async function ustawUsterki(lista, proba = 1) {
+  try {
+    const odp = await fetch(`${ADRES}/api/usterki`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usterki: lista }),
+    });
+    if (!odp.ok) throw new Error(`POST /api/usterki: ${odp.status}`);
+  } catch (blad) {
+    // serwer zamyka bezczynne połączenie, gdy testy trwają dłużej: jedno ponowienie na nowym połączeniu
+    if (proba > 1) throw blad;
+    await ustawUsterki(lista, proba + 1);
+  }
+}
+
+async function kontrola() {
+  const brak = lekcja.pliki.filter((p) => !existsSync(p));
+  if (brak.length) return stop(`nie ma pliku ${brak.join(', ')}`, 'Utwórz plik według kroków lekcji i uruchom kontrolę ponownie.');
+
+  try {
+    await fetch(`${ADRES}/api/usterki`);
+  } catch {
+    return stop(`Wyprawa nie odpowiada pod ${ADRES}`, 'Uruchom ją w drugim terminalu: npm start');
+  }
+
+  const lista = playwright('--list');
+  // liczymy tylko testy z plików lekcji (bez np. logowania z projektu setup)
+  const nazwy = lekcja.pliki.map((p) => p.split('/').pop());
+  const liczba = lista.wyjscie.split('\n').filter((l) => nazwy.some((n) => l.includes(`› ${n}:`))).length;
+  if (!liczba) return stop(`brak testów w ${lekcja.pliki.join(', ')}`, lista.wyjscie.trim());
+  ok(`masz testy (${liczba})`);
+
+  await ustawUsterki([]);
+  const czyste = playwright('--reporter=line');
+  if (czyste.kod !== 0) return stop('testy nie przechodzą na Wyprawie bez usterek', `${czyste.wyjscie.trim()}\n\nNapraw testy, zanim sprawdzisz usterki.`);
+  ok('testy przechodzą na Wyprawie bez usterek');
+
+  for (const [id, u] of usterki) {
+    await ustawUsterki([id]);
+    const wynik = playwright('--reporter=line');
+    if (wynik.kod === 0) {
+      stop(
+        `testy nie wykrywają usterki „${id}” (${u.opis})`,
+        'Z tą usterką wszystkie testy są zielone: dopisz asercję, która sprawdza to, co psuje usterka.',
+      );
+      return;
+    }
+    ok(`testy wykrywają usterkę „${id}” (${u.opis})`);
+  }
+  console.log('\nWszystko się zgadza.');
+}
+
+process.on('SIGINT', async () => {
+  await ustawUsterki([]).catch(() => {});
+  process.exit(130);
+});
+try {
+  await kontrola();
+} finally {
+  await ustawUsterki([]).catch(() => {});
+}

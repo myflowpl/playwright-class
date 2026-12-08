@@ -77,3 +77,8 @@ iframe.bank { width: 100%; max-width: 420px; height: 230px; border: 1px solid #d
   .top nav a, .top .konto { margin-left: 0; }
 }
 .usterka-wyglad .replika .cena { color: var(--czerwony); font-size: 1.4rem; }
+
+/* numer zgłoszenia: cyfry o stałej szerokości, więc maska na zrzucie (lekcja 5.4) ma zawsze ten sam rozmiar */
+[data-testid="application-number"] {
+  font-variant-numeric: tabular-nums;
+}
