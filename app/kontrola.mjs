@@ -22,7 +22,12 @@ const LEKCJE = {
   '4.6': { pliki: ['tests/teren.spec.ts', 'tests/pracownia.spec.ts'] },
   '5.1': { pliki: ['tests/koszyk.spec.ts'] },
   '5.2': { pliki: ['tests/naglowek.spec.ts'], projekt: 'telefon' },
+  '5.3': { pliki: ['tests/zgloszenie.spec.ts'], usterki: ['walidacja'] },
   '5.4': { pliki: ['tests/sklep.spec.ts', 'tests/zgloszenie.spec.ts'] },
+  '6.1': {
+    pliki: ['start', 'pakowanie', 'sklep', 'koszyk', 'zgloszenie', 'logowanie', 'teren', 'pracownia', 'wsparcie'].map((p) => `tests/${p}.spec.ts`),
+    usterki: [],
+  },
 };
 
 const nr = process.argv[2];

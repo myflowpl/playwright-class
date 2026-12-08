@@ -1,15 +1,17 @@
 // Wyprawa: aplikacja do ćwiczeń ze szkolenia Playwright.
 // Express: API JSON (/api/...) i zbudowany interfejs React (app/dist, budowany przy `npm install`).
-// Uruchom: npm start   (port: PORT, domyślnie 3000; usterki: USTERKI=szukaj,licznik npm start)
+// Uruchom: npm start   (port i usterki: npm start -- --port=3100 --usterki=szukaj,licznik; albo zmienne PORT i USTERKI)
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import express from 'express';
 import { USTERKI } from './usterki.mjs';
 
 const ROOT = import.meta.dirname;
 const DIST = join(ROOT, 'dist');
-const PORT = Number(process.env.PORT ?? 3000);
+const { values: argumenty } = parseArgs({ options: { port: { type: 'string' }, usterki: { type: 'string' } }, strict: false });
+const PORT = Number(argumenty.port ?? process.env.PORT ?? 3000);
 
 if (!existsSync(join(DIST, 'index.html'))) {
   console.error('Brak zbudowanego interfejsu (app/dist). Uruchom: npm run build');
@@ -38,7 +40,7 @@ reset();
 // Włączone dla całej aplikacji (zmienna USTERKI albo POST /api/usterki) albo dla jednej przeglądarki (ciasteczko „usterki”).
 // Ciasteczko pozwala testom włączyć usterkę tylko u siebie, więc testy mogą działać równolegle.
 
-let globalne = new Set(lista(process.env.USTERKI));
+let globalne = new Set(lista(argumenty.usterki ?? process.env.USTERKI ?? ''));
 
 function lista(tekst = '') {
   return String(tekst).split(',').map((u) => u.trim()).filter((u) => USTERKI[u]);
