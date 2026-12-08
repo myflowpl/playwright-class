@@ -5,6 +5,7 @@ import { api, KONTYNENTY, zl, type Replika } from '../api';
 import { useTytul } from '../App';
 import { koszyk } from '../koszyk';
 import { useToast } from '../Toast';
+import { usterka } from '../usterki';
 
 type Stan = { typ: 'ladowanie' } | { typ: 'gotowe'; liczba: number; repliki: Replika[] } | { typ: 'blad' };
 
@@ -65,7 +66,8 @@ export function Sklep() {
           Nie udało się pobrać replik. Spróbuj ponownie.
         </p>
       )}
-      {stan.typ === 'gotowe' && stan.repliki.length === 0 && <p className="pusto">Brak replik dla tych warunków.</p>}
+      {/* usterka „api”: pusta odpowiedź bez komunikatu */}
+      {stan.typ === 'gotowe' && stan.repliki.length === 0 && !usterka('api') && <p className="pusto">Brak replik dla tych warunków.</p>}
 
       <ul className="karty" aria-label="Repliki" aria-busy={stan.typ === 'ladowanie'}>
         {stan.typ === 'gotowe' &&

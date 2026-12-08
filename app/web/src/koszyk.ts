@@ -21,8 +21,17 @@ function zapisz(nowe: Pozycja[]) {
 
 export const koszyk = {
   dodaj(p: Omit<Pozycja, 'ilosc'>) {
-    const jest = pozycje.find((x) => x.slug === p.slug);
-    zapisz(jest ? pozycje.map((x) => (x === jest ? { ...x, ilosc: x.ilosc + 1 } : x)) : [...pozycje, { ...p, ilosc: 1 }]);
+    const dodajDo = (lista: Pozycja[]) => {
+      const jest = lista.find((x) => x.slug === p.slug);
+      return jest ? lista.map((x) => (x === jest ? { ...x, ilosc: x.ilosc + 1 } : x)) : [...lista, { ...p, ilosc: 1 }];
+    };
+    if (usterka('wyscig')) {
+      // usterka „wyścig”: zapis z opóźnieniem na podstawie starego stanu; dwa szybkie kliknięcia gubią pierwszą replikę
+      const stary = pozycje;
+      setTimeout(() => zapisz(dodajDo(stary)), 300);
+      return;
+    }
+    zapisz(dodajDo(pozycje));
   },
   ustawIlosc(slug: string, ilosc: number) {
     zapisz(pozycje.map((x) => (x.slug === slug ? { ...x, ilosc } : x)));

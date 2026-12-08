@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nazwa": "Grot strzały", "stanowisko": "Biskupin (Polska)", "opis": "Grot z brązu przy palisadzie.", "szerokosc": 52.7853, "dlugosc": 17.7353, "zdjecie": null, "autor": "Ola Nowak" },
+  { "id": 2, "nazwa": "Fragment naczynia", "stanowisko": "Biskupin (Polska)", "opis": "Ceramika z ornamentem.", "szerokosc": 52.7855, "dlugosc": 17.7349, "zdjecie": null, "autor": "Ola Nowak" },
+  { "id": 3, "nazwa": "Paciorek szklany", "stanowisko": "Dolina Królów (Egipt)", "opis": "Niebieski paciorek.", "szerokosc": 25.7402, "dlugosc": 32.6014, "zdjecie": null, "autor": "Ewa Kowalska" }
+]

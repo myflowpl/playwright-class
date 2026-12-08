@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2023",
+    "types": ["node"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["playwright.config.ts", "tests", "pages", "fixtures.ts"]
+  "include": ["playwright.config.ts", "tests", "pages", "fixtures.ts", "konta.ts", "api.ts"]
 }

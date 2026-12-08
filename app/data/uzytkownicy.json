@@ -1,0 +1,4 @@
+[
+  { "email": "ekipa@wyprawa.example", "haslo": "ekipa123", "imie": "Ola Nowak", "rola": "ekipa" },
+  { "email": "kierowniczka@wyprawa.example", "haslo": "kierowniczka123", "imie": "Ewa Kowalska", "rola": "kierowniczka" }
+]
