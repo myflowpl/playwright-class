@@ -65,6 +65,14 @@ app.get('/api/repliki/:slug', (req, res) => {
   res.json(r);
 });
 
+const RABATY = { ODKRYWCA10: 10 };
+
+app.get('/api/rabaty/:kod', (req, res) => {
+  const kod = req.params.kod.toUpperCase();
+  if (!RABATY[kod]) return res.status(404).json({ blad: 'Nieznany kod rabatowy' });
+  res.json({ kod, procent: RABATY[kod] });
+});
+
 // narzędzia szkoleniowe
 app.post('/api/reset', (req, res) => {
   reset();

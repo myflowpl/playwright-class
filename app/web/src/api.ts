@@ -19,6 +19,7 @@ async function pobierz<T>(url: string, signal?: AbortSignal): Promise<T> {
 export const api = {
   repliki: (params: URLSearchParams, signal?: AbortSignal) =>
     pobierz<{ liczba: number; repliki: Replika[] }>(`/api/repliki?${params}`, signal),
+  rabat: (kod: string) => pobierz<{ kod: string; procent: number }>(`/api/rabaty/${encodeURIComponent(kod)}`),
   replika: (slug: string, signal?: AbortSignal) => pobierz<Replika>(`/api/repliki/${encodeURIComponent(slug)}`, signal),
 };
 

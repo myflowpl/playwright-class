@@ -24,6 +24,12 @@ export const koszyk = {
     const jest = pozycje.find((x) => x.slug === p.slug);
     zapisz(jest ? pozycje.map((x) => (x === jest ? { ...x, ilosc: x.ilosc + 1 } : x)) : [...pozycje, { ...p, ilosc: 1 }]);
   },
+  ustawIlosc(slug: string, ilosc: number) {
+    zapisz(pozycje.map((x) => (x.slug === slug ? { ...x, ilosc } : x)));
+  },
+  usun(slug: string) {
+    zapisz(pozycje.filter((x) => x.slug !== slug));
+  },
 };
 
 const subskrybuj = (s: () => void) => {

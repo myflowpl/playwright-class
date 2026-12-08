@@ -6,4 +6,7 @@ export const USTERKI = {
   szukaj: { lekcja: '3.1', opis: 'Wyszukiwarka w sklepie ignoruje wpisaną frazę i pokazuje wszystkie repliki.' },
   licznik: { lekcja: '3.1', opis: 'Licznik koszyka w nagłówku nie rośnie po dodaniu repliki.' },
   filtr: { lekcja: '3.1', opis: 'Filtr „Kontynent” w sklepie nic nie filtruje.' },
+  suma: { lekcja: '4.1', opis: 'Suma koszyka pomija ilość: każda pozycja liczona raz.' },
+  rabat: { lekcja: '4.1', opis: 'Kod rabatowy jest przyjęty, ale suma się nie zmienia.' },
+  usun: { lekcja: '4.4', opis: 'Usunięcie z koszyka nie czeka na potwierdzenie: pozycja znika także po „Anuluj”.' },
 };
