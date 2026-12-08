@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zamówienie | Księgarnia</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/bugs.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body data-page="zamowienie">
+<main>
+  <h1>Zamówienie</h1>
+  <p id="empty" hidden>Koszyk jest pusty. <a href="/">Przejdź do katalogu</a></p>
+  <form id="order-form" novalidate>
+    <fieldset>
+      <legend>Dane do wysyłki</legend>
+      <label>Imię i nazwisko <input id="name" autocomplete="name"></label>
+      <p class="error" id="err-name"></p>
+      <label>E-mail <input id="email" type="email" autocomplete="email"></label>
+      <p class="error" id="err-email"></p>
+      <label>Ulica i numer <input id="street" autocomplete="street-address"></label>
+      <p class="error" id="err-street"></p>
+      <label>Kod pocztowy <input id="postcode" placeholder="00-000" autocomplete="postal-code"></label>
+      <p class="error" id="err-postcode"></p>
+      <label>Miasto <input id="city" autocomplete="address-level2"></label>
+      <p class="error" id="err-city"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Dostawa</legend>
+      <label><input type="radio" name="delivery" value="kurier" checked> Kurier (15,00 zł)</label>
+      <label><input type="radio" name="delivery" value="paczkomat"> Paczkomat (10,00 zł)</label>
+      <label><input type="radio" name="delivery" value="odbior"> Odbiór osobisty (0,00 zł)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Płatność</legend>
+      <iframe src="/platnosc.html" title="Płatność kartą" class="payment"></iframe>
+      <p data-testid="payment-status">Płatność: oczekuje</p>
+      <p class="error" id="err-payment"></p>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="terms"> Akceptuję <a href="/regulamin.html" target="_blank">regulamin</a></label>
+    <p class="error" id="err-terms"></p>
+    <button type="submit">Zamawiam</button>
+  </form>
+  <section id="done" hidden></section>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

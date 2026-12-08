@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logowanie | Księgarnia</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/bugs.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body data-page="logowanie">
+<main>
+  <h1>Logowanie</h1>
+  <form id="login-form" class="stack">
+    <label>E-mail <input id="email" type="email" autocomplete="username"></label>
+    <label>Hasło <input id="password" type="password" autocomplete="current-password"></label>
+    <button type="submit">Zaloguj</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

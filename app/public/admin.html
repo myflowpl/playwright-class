@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel | Księgarnia</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/bugs.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body data-page="admin">
+<main>
+  <h1>Panel administratora</h1>
+  <h2>Import książek</h2>
+  <form id="import-form" class="row">
+    <label>Plik CSV <input type="file" id="csv" accept=".csv,text/csv"></label>
+    <button type="submit">Importuj</button>
+  </form>
+  <p id="import-msg" role="status"></p>
+  <h2>Eksport</h2>
+  <p><a href="/api/admin/export" download>Pobierz zamówienia (CSV)</a></p>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
