@@ -1,0 +1,22 @@
+[
+  { "slug": "maska", "nazwa": "Złota maska", "kontynent": "Afryka", "miejsce": "Dolina Królów, Egipt", "cena": 249, "opis": "Replika maski pośmiertnej faraona. Howard Carter, 1922: „Widzę cudowne rzeczy”." },
+  { "slug": "dzban", "nazwa": "Dzban", "kontynent": "Afryka", "miejsce": "Nag Hammadi, Egipt", "cena": 89, "opis": "W 1945 roku rolnik znalazł w takim dzbanie trzynaście starożytnych ksiąg." },
+  { "slug": "rosetta", "nazwa": "Rosetta", "kontynent": "Afryka", "miejsce": "Rashid, Egipt", "cena": 159, "opis": "Jeden tekst w trzech pismach: klucz do odczytania hieroglifów." },
+  { "slug": "skarabeusz", "nazwa": "Skarabeusz", "kontynent": "Afryka", "miejsce": "Egipt", "cena": 39, "opis": "Amulet na szczęście. Przydaje się przy niestabilnych testach." },
+  { "slug": "fresk", "nazwa": "Fresk", "kontynent": "Afryka", "miejsce": "Faras, Sudan", "cena": 199, "opis": "Polska wyprawa ratowała freski przed zalaniem przez sztuczne jezioro." },
+  { "slug": "kalendarz", "nazwa": "Kalendarz", "kontynent": "Ameryka", "miejsce": "Meksyk", "cena": 129, "opis": "Kalendarz Majów, który miał skończyć świat w 2012 roku." },
+  { "slug": "piramida", "nazwa": "Piramida", "kontynent": "Ameryka", "miejsce": "Chichén Itzá, Meksyk", "cena": 179, "opis": "W dniu równonocy cień układa się na schodach w węża." },
+  { "slug": "lama", "nazwa": "Lama", "kontynent": "Ameryka", "miejsce": "Machu Picchu, Peru", "cena": 69, "opis": "Figurka ze srebra. Miasto Inków odkryto dla świata w 1911 roku." },
+  { "slug": "zwoj", "nazwa": "Zwój", "kontynent": "Azja", "miejsce": "Kumran, Morze Martwe", "cena": 99, "opis": "Pasterz rzucił kamieniem do jaskini i usłyszał brzęk dzbanów." },
+  { "slug": "wojownik", "nazwa": "Wojownik", "kontynent": "Azja", "miejsce": "Xi’an, Chiny", "cena": 219, "opis": "Armia terakotowa liczy tysiące żołnierzy i każdy ma inną twarz." },
+  { "slug": "kolumna", "nazwa": "Kolumna", "kontynent": "Azja", "miejsce": "Göbekli Tepe, Turcja", "cena": 189, "opis": "O sześć tysięcy lat starsza od Stonehenge." },
+  { "slug": "menhir", "nazwa": "Menhir", "kontynent": "Europa", "miejsce": "Stonehenge, Anglia", "cena": 149, "opis": "Kamienie ustawione według Słońca. Nikt nie wie po co." },
+  { "slug": "mechanizm", "nazwa": "Mechanizm", "kontynent": "Europa", "miejsce": "Antykithira, Grecja", "cena": 299, "opis": "Starożytny komputer z brązowych kół zębatych." },
+  { "slug": "amfora", "nazwa": "Amfora", "kontynent": "Europa", "miejsce": "Pompeje, Włochy", "cena": 79, "opis": "Z miasta zatrzymanego w jednej chwili pod popiołem." },
+  { "slug": "helm", "nazwa": "Hełm", "kontynent": "Europa", "miejsce": "Sutton Hoo, Anglia", "cena": 239, "opis": "Ze statku-grobowca króla ukrytego pod kopcem." },
+  { "slug": "dysk", "nazwa": "Dysk", "kontynent": "Europa", "miejsce": "Nebra, Niemcy", "cena": 169, "opis": "Najstarsza znana mapa nieba." },
+  { "slug": "wenus", "nazwa": "Wenus", "kontynent": "Europa", "miejsce": "Willendorf, Austria", "cena": 59, "opis": "Figurka sprzed trzydziestu tysięcy lat." },
+  { "slug": "wieza", "nazwa": "Wieża", "kontynent": "Europa", "miejsce": "Biskupin, Polska", "cena": 119, "opis": "Gród sprzed 2700 lat odkrył nauczyciel na spacerze." },
+  { "slug": "malowidlo", "nazwa": "Malowidło", "kontynent": "Europa", "miejsce": "Lascaux, Francja", "cena": 109, "opis": "Jaskinię odkryli nastolatkowie, którzy szukali psa." },
+  { "slug": "siekiera", "nazwa": "Siekiera", "kontynent": "Europa", "miejsce": "Alpy Ötztalskie", "cena": 139, "opis": "Miedziana siekiera człowieka z lodu, znalezionego przez turystów." }
+]
