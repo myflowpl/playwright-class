@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router';
 import { api, zl, type Replika as TReplika } from '../api';
 import { useTytul } from '../App';
 import { koszyk } from '../koszyk';
+import { Ikona, Okladka, PodpisZdjecia } from '../Ikona';
 import { useToast } from '../Toast';
 
 export function Replika() {
@@ -24,27 +25,36 @@ export function Replika() {
 
   return (
     <>
-      <p>
+      <p className="wstecz">
         <Link to="/sklep">← Sklep</Link>
       </p>
       {replika === 'brak' && <h1>Nie ma takiej repliki</h1>}
       {replika && replika !== 'brak' && (
-        <article className="replika">
-          <h1>{replika.nazwa}</h1>
+        <article className="replika panel">
+          <div>
+            <Okladka slug={replika.slug} nazwa={replika.nazwa} kontynent={replika.kontynent} />
+            <PodpisZdjecia slug={replika.slug} />
+          </div>
+          <div>
           <p className="miejsce">
+            <Ikona nazwa="pinezka" />
             {replika.miejsce} · {replika.kontynent}
           </p>
+          <h1>{replika.nazwa}</h1>
           <p className="cena">{zl(replika.cena)}</p>
-          <p>{replika.opis}</p>
+          <p className="opis">{replika.opis}</p>
           <button
             type="button"
+            className="duzy"
             onClick={() => {
               koszyk.dodaj({ slug: replika.slug, nazwa: replika.nazwa, cena: replika.cena });
               toast(`Dodano do koszyka: ${replika.nazwa}`);
             }}
           >
+            <Ikona nazwa="koszyk" />
             Do koszyka
           </button>
+          </div>
         </article>
       )}
     </>

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import { api, KONTYNENTY, zl, type Replika } from '../api';
 import { useTytul } from '../App';
 import { koszyk } from '../koszyk';
+import { Ikona, Okladka } from '../Ikona';
 import { useToast } from '../Toast';
 import { usterka } from '../usterki';
 
@@ -39,11 +40,18 @@ export function Sklep() {
 
   return (
     <>
-      <h1>Sklep</h1>
+      <div className="naglowek-strony">
+        <h1>Sklep</h1>
+        <p className="opis">Repliki znalezisk z wypraw. Dochód ze sprzedaży idzie na kolejny sezon wykopalisk.</p>
+      </div>
       {/* key: po zmianie adresu (np. Wstecz) formularz pokazuje wartości z adresu */}
       <form className="filters" role="search" onSubmit={szukaj} key={params.toString()}>
         <label>
-          Szukaj <input type="search" name="q" defaultValue={params.get('q') ?? ''} />
+          Szukaj
+          <span className="pole-ikona">
+            <Ikona nazwa="szukaj" />
+            <input type="search" name="q" placeholder="Nazwa repliki" defaultValue={params.get('q') ?? ''} />
+          </span>
         </label>
         <label>
           Kontynent
@@ -57,7 +65,7 @@ export function Sklep() {
         <button type="submit">Szukaj</button>
       </form>
 
-      <p data-testid="results-count" aria-live="polite">
+      <p className="licznik" data-testid="results-count" aria-live="polite">
         {stan.typ === 'gotowe' ? `Znaleziono: ${stan.liczba}` : ''}
       </p>
 
@@ -73,14 +81,23 @@ export function Sklep() {
         {stan.typ === 'gotowe' &&
           stan.repliki.map((r) => (
             <li className="karta" key={r.slug}>
-              <h2>
-                <Link to={`/sklep/${r.slug}`}>{r.nazwa}</Link>
-              </h2>
-              <p className="miejsce">{r.miejsce}</p>
-              <p className="cena">{zl(r.cena)}</p>
-              <button type="button" onClick={() => dodaj(r)}>
-                Do koszyka
-              </button>
+              <Okladka slug={r.slug} nazwa={r.nazwa} kontynent={r.kontynent} etykieta />
+              <div className="tresc">
+                <h2>
+                  <Link to={`/sklep/${r.slug}`}>{r.nazwa}</Link>
+                </h2>
+                <p className="miejsce">
+                  <Ikona nazwa="pinezka" />
+                  {r.miejsce}
+                </p>
+                <div className="stopka-karty">
+                  <p className="cena">{zl(r.cena)}</p>
+                  <button type="button" className="maly" onClick={() => dodaj(r)}>
+                    <Ikona nazwa="plus" />
+                    Do koszyka
+                  </button>
+                </div>
+              </div>
             </li>
           ))}
       </ul>

@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · Wyprawa</title>
+<!--
+  Design system aplikacji Wyprawa (propozycja nowego wyglądu).
+  Jeden plik: tokeny (kolory, typografia, odstępy), komponenty i makiety stron.
+  Część „KOMPONENTY” to style, które po akceptacji przechodzą do app/web/src/style.css;
+  nazwy klas zostają te same co dziś (button, karta, formularz, tabela...), więc lokatory w testach się nie zmieniają.
+  Style samej prezentacji mają przedrostek ds-.
+-->
+<style>
+/* ================= TOKENY ================= */
+:root {
+  /* ochra: kolor marki (przyciski, linki, akcenty) */
+  --ochra-50: #fdf7ee; --ochra-100: #f9ead2; --ochra-200: #f2d1a1; --ochra-300: #e8b06a; --ochra-400: #dc8f3c;
+  --ochra-500: #c87420; --ochra-600: #a95b16; --ochra-700: #874614; --ochra-800: #653514; --ochra-900: #46250f;
+  /* kamień: tła, tekst, obramowania (ciepłe szarości) */
+  --kamien-0: #ffffff; --kamien-50: #faf8f4; --kamien-100: #f3efe8; --kamien-200: #e8e1d6; --kamien-300: #d5cbbb; --kamien-400: #ab9f8d;
+  --kamien-500: #7f7464; --kamien-600: #5f564a; --kamien-700: #463f36; --kamien-800: #2d2822; --kamien-900: #1c1915;
+  /* oaza: drugi kolor (informacje, wyróżnienia, mapa terenu) */
+  --oaza-50: #effaf7; --oaza-100: #d3f0e8; --oaza-500: #148069; --oaza-600: #0f6a57; --oaza-700: #0d5446;
+  /* stany */
+  --sukces-50: #effbf2; --sukces-600: #16803c; --sukces-700: #11612e;
+  --ostrzezenie-50: #fef9e8; --ostrzezenie-600: #b7791f; --ostrzezenie-700: #8a5a12;
+  --blad-50: #fef2f1; --blad-600: #c0362c; --blad-700: #962a22;
+
+  /* role kolorów: komponenty używają tylko tych nazw */
+  --tlo: var(--kamien-50);
+  --powierzchnia: var(--kamien-0);
+  --powierzchnia-2: var(--kamien-100);
+  --ramka: var(--kamien-200);
+  --ramka-mocna: var(--kamien-300);
+  --tekst: var(--kamien-900);
+  --tekst-2: var(--kamien-600);
+  --tekst-3: var(--kamien-500);
+  --marka: var(--ochra-600);
+  --marka-hover: var(--ochra-700);
+  --marka-tlo: var(--ochra-50);
+  --link: var(--ochra-700);
+  --naglowek-tlo: var(--kamien-900);
+  --fokus: 0 0 0 3px color-mix(in srgb, var(--ochra-400) 45%, transparent);
+
+  /* typografia: bez zewnętrznych fontów (aplikacja działa offline na szkoleniu) */
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-tytul: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --t-xs: .75rem; --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.125rem; --t-xl: 1.25rem; --t-2xl: 1.5rem; --t-3xl: 1.875rem; --t-4xl: 2.5rem; --t-5xl: 3.25rem;
+
+  /* odstępy (siatka 4 px), promienie, cienie */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.25rem; --s-6: 1.5rem; --s-8: 2rem; --s-10: 2.5rem; --s-12: 3rem; --s-16: 4rem;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px; --r-pelny: 999px;
+  --cien-1: 0 1px 2px rgb(28 25 21 / .06), 0 1px 1px rgb(28 25 21 / .04);
+  --cien-2: 0 2px 4px rgb(28 25 21 / .05), 0 6px 16px rgb(28 25 21 / .07);
+  --cien-3: 0 10px 30px rgb(28 25 21 / .14), 0 2px 6px rgb(28 25 21 / .06);
+  --szerokosc: 1120px;
+}
+
+/* ================= KOMPONENTY (docelowo style.css) ================= */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: var(--t-md)/1.55 var(--font); color: var(--tekst); background: var(--tlo); -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--ochra-800); }
+h1, h2, h3 { font-family: var(--font-tytul); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; color: var(--tekst); }
+h1 { font-size: var(--t-4xl); margin: 0 0 var(--s-3); }
+h2 { font-size: var(--t-2xl); margin: 0 0 var(--s-3); }
+h3 { font-size: var(--t-xl); margin: 0 0 var(--s-2); }
+code { font-family: var(--font-mono); font-size: .88em; padding: .1em .35em; border-radius: var(--r-sm); background: var(--powierzchnia-2); }
+:focus-visible { outline: none; box-shadow: var(--fokus); }
+
+/* nagłówek aplikacji */
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--s-4); height: 64px;
+  padding: 0 max(var(--s-6), calc((100% - var(--szerokosc)) / 2)); background: color-mix(in srgb, var(--naglowek-tlo) 96%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid rgb(255 255 255 / .06); color: #fff; }
+.top .logo { display: inline-flex; align-items: center; gap: var(--s-2); color: #fff; text-decoration: none; font-family: var(--font-tytul); font-size: var(--t-xl); font-weight: 600; letter-spacing: .01em; }
+.top .logo svg { width: 30px; height: 30px; }
+.top nav { display: flex; align-items: center; gap: var(--s-1); margin-left: var(--s-6); }
+.top nav a { padding: var(--s-2) var(--s-3); border-radius: var(--r-pelny); color: var(--kamien-300); text-decoration: none; font-size: var(--t-sm); font-weight: 500; transition: background .15s, color .15s; }
+.top nav a:hover { color: #fff; background: rgb(255 255 255 / .07); }
+.top nav a[aria-current="page"] { color: #fff; background: rgb(255 255 255 / .12); }
+.top .narzedzia { margin-left: auto; display: flex; align-items: center; gap: var(--s-3); }
+.koszyk-link { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border-radius: var(--r-pelny); color: #fff; text-decoration: none; font-size: var(--t-sm); font-weight: 500; border: 1px solid rgb(255 255 255 / .16); }
+.koszyk-link:hover { color: #fff; background: rgb(255 255 255 / .07); }
+.koszyk-link svg { width: 18px; height: 18px; }
+.badge { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding: 0 .35rem; border-radius: var(--r-pelny); background: var(--ochra-400); color: var(--kamien-900); font-size: var(--t-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.konto { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--kamien-200); font-size: var(--t-sm); }
+.awatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--oaza-600); color: #fff; font-weight: 700; font-size: var(--t-sm); }
+button.link { height: auto; background: none; border: 0; padding: 0; box-shadow: none; font-weight: 400; color: var(--kamien-300); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+button.link:hover { color: #fff; }
+.przycisk-menu { display: none; }
+
+/* układ strony */
+main { max-width: var(--szerokosc); margin: 0 auto; padding: var(--s-8) var(--s-6) var(--s-16); }
+.naglowek-strony { margin-bottom: var(--s-8); }
+.naglowek-strony .okruszki { margin: 0 0 var(--s-2); font-size: var(--t-sm); color: var(--tekst-3); }
+.naglowek-strony .okruszki a { color: var(--tekst-2); text-decoration: none; }
+.naglowek-strony .okruszki a:hover { color: var(--link); text-decoration: underline; }
+.naglowek-strony p.opis { margin: 0; max-width: 60ch; font-size: var(--t-lg); color: var(--tekst-2); }
+.stopka { border-top: 1px solid var(--ramka); color: var(--tekst-3); font-size: var(--t-sm); }
+.stopka > div { max-width: var(--szerokosc); margin: 0 auto; padding: var(--s-6); display: flex; justify-content: space-between; gap: var(--s-4); }
+
+/* przyciski */
+button, .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); height: 40px; padding: 0 var(--s-4);
+  border: 1px solid transparent; border-radius: var(--r-md); background: var(--marka); color: #fff; font: 600 var(--t-sm)/1 var(--font);
+  text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--cien-1), inset 0 1px 0 rgb(255 255 255 / .12); transition: background .15s, box-shadow .15s, transform .05s; }
+button:hover, .button:hover { background: var(--marka-hover); color: #fff; }
+button:active, .button:active { transform: translateY(1px); }
+button:disabled { background: var(--kamien-300); color: var(--kamien-50); box-shadow: none; cursor: not-allowed; }
+button svg, .button svg { width: 16px; height: 16px; }
+button.drugorzedny, .button.drugorzedny { background: var(--powierzchnia); color: var(--tekst); border-color: var(--ramka-mocna); box-shadow: var(--cien-1); }
+button.drugorzedny:hover, .button.drugorzedny:hover { background: var(--powierzchnia-2); color: var(--tekst); }
+button.cichy { background: transparent; color: var(--tekst-2); box-shadow: none; }
+button.cichy:hover { background: var(--powierzchnia-2); color: var(--tekst); }
+button.niebezpieczny { background: var(--powierzchnia); color: var(--blad-600); border-color: color-mix(in srgb, var(--blad-600) 30%, transparent); box-shadow: none; }
+button.niebezpieczny:hover { background: var(--blad-50); color: var(--blad-700); }
+button.duzy, .button.duzy { height: 48px; padding: 0 var(--s-6); font-size: var(--t-md); border-radius: var(--r-lg); }
+button.maly { height: 32px; padding: 0 var(--s-3); font-size: var(--t-xs); border-radius: var(--r-sm); }
+
+/* pola formularzy */
+label { display: inline-flex; flex-direction: column; gap: var(--s-1); font-size: var(--t-sm); font-weight: 500; color: var(--tekst); }
+input, select, textarea { height: 40px; padding: 0 var(--s-3); border: 1px solid var(--ramka-mocna); border-radius: var(--r-md); background: var(--powierzchnia);
+  color: var(--tekst); font: 400 var(--t-md) var(--font); box-shadow: inset 0 1px 2px rgb(28 25 21 / .04); transition: border-color .15s, box-shadow .15s; }
+textarea { height: auto; padding: var(--s-2) var(--s-3); resize: vertical; }
+select { appearance: none; padding-right: var(--s-8); background: var(--powierzchnia) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235f564a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right .8rem center; }
+input:hover, select:hover, textarea:hover { border-color: var(--kamien-400); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ochra-500); box-shadow: var(--fokus); }
+input::placeholder, textarea::placeholder { color: var(--kamien-400); }
+input[type="file"] { height: auto; padding: var(--s-2); font-size: var(--t-sm); }
+input[type="file"]::file-selector-button { margin-right: var(--s-3); padding: var(--s-1) var(--s-3); border: 1px solid var(--ramka-mocna); border-radius: var(--r-sm); background: var(--powierzchnia-2); font: 500 var(--t-sm) var(--font); color: var(--tekst); cursor: pointer; }
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; padding: 0; margin: 0; accent-color: var(--marka); box-shadow: none; }
+[aria-invalid="true"], [aria-invalid="true"]:hover { border-color: var(--blad-600); }
+[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blad-600) 25%, transparent); }
+label.check { flex-direction: row; align-items: center; gap: var(--s-2); font-weight: 400; font-size: var(--t-md); cursor: pointer; }
+.podpowiedz { font-size: var(--t-xs); font-weight: 400; color: var(--tekst-3); }
+.blad-pola { display: inline-flex; align-items: center; gap: var(--s-1); color: var(--blad-600); font-size: var(--t-xs); font-weight: 500; }
+.blad-pola::before { content: ""; flex: none; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23c0362c'/%3E%3Cpath d='M8 4v5M8 11.5v.01' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; } /* bez tekstu: content wchodzi do opisu pola (aria-describedby) */
+.formularz { display: flex; flex-direction: column; gap: var(--s-5); max-width: 460px; }
+.formularz label:not(.check) { display: flex; }
+.formularz fieldset { display: flex; flex-direction: column; gap: var(--s-2); margin: 0; padding: var(--s-3) var(--s-4) var(--s-4); border: 1px solid var(--ramka); border-radius: var(--r-md); }
+.formularz fieldset[aria-invalid="true"] { border-color: var(--blad-600); }
+.formularz legend { padding: 0 var(--s-1); font-size: var(--t-sm); font-weight: 500; }
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-3); padding: var(--s-4); margin-bottom: var(--s-6);
+  background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); }
+.filters label { flex: 1 1 200px; }
+.filters label:has(select) { flex: 0 1 200px; }
+.pole-ikona { position: relative; display: flex; }
+.pole-ikona svg { position: absolute; left: .8rem; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--tekst-3); pointer-events: none; }
+.pole-ikona input { flex: 1; min-width: 0; padding-left: 2.4rem; }
+
+/* karty */
+.panel { background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); padding: var(--s-6); }
+.karty { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-5); }
+.karta { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); transition: box-shadow .2s, transform .2s, border-color .2s; }
+.karta:hover { box-shadow: var(--cien-2); transform: translateY(-2px); border-color: var(--ramka-mocna); }
+.karta .okladka { aspect-ratio: 4 / 3; }
+.karta .tresc { display: flex; flex-direction: column; flex: 1; padding: var(--s-4) var(--s-4) var(--s-4); }
+.karta h2 { margin: 0 0 var(--s-1); font-size: var(--t-lg); }
+.karta h2 a { color: var(--tekst); text-decoration: none; }
+.karta h2 a::after { content: ""; position: absolute; inset: 0; } /* cała karta klikalna */
+.karta h2 a:hover { color: var(--link); }
+.karta .stopka-karty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); margin-top: auto; padding-top: var(--s-3); }
+.karta button { position: relative; z-index: 1; }
+.miejsce { display: inline-flex; align-items: center; gap: var(--s-1); margin: 0 0 var(--s-2); color: var(--tekst-2); font-size: var(--t-sm); }
+.miejsce svg { width: 14px; height: 14px; flex: none; }
+.cena { margin: 0; white-space: nowrap; font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+/* okładki replik: bez zdjęć, wzór i inicjał w kolorze kontynentu */
+.okladka { display: grid; place-items: center; position: relative; overflow: hidden; background: var(--o1, var(--ochra-200)); }
+.okladka::before { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, rgb(255 255 255 / .07) 14px 15px), radial-gradient(120% 90% at 80% 10%, rgb(255 255 255 / .22), transparent 55%),
+    linear-gradient(160deg, var(--o1), var(--o2)); }
+.okladka span { position: relative; font-family: var(--font-tytul); font-size: 3.5rem; font-weight: 600; color: rgb(255 255 255 / .92); text-shadow: 0 2px 12px rgb(0 0 0 / .18); }
+.okladka .kontynent { position: absolute; top: var(--s-3); left: var(--s-3); font: 600 var(--t-xs)/1 var(--font); text-shadow: none; padding: .35rem .6rem; border-radius: var(--r-pelny); background: rgb(255 255 255 / .85); color: var(--kamien-800); }
+.o-afryka { --o1: #d99a4e; --o2: #9c5a1c; }
+.o-ameryka { --o1: #4ea08a; --o2: #1f5f52; }
+.o-azja { --o1: #c76b5a; --o2: #7d3127; }
+.o-europa { --o1: #7b8fb0; --o2: #3f4f6d; }
+
+/* etykiety */
+.etykieta { display: inline-flex; align-items: center; gap: var(--s-1); height: 24px; padding: 0 var(--s-2); border-radius: var(--r-pelny); font-size: var(--t-xs); font-weight: 600; background: var(--powierzchnia-2); color: var(--tekst-2); border: 1px solid var(--ramka); }
+.etykieta.marka { background: var(--marka-tlo); color: var(--ochra-800); border-color: var(--ochra-200); }
+.etykieta.oaza { background: var(--oaza-50); color: var(--oaza-700); border-color: var(--oaza-100); }
+.etykieta.sukces { background: var(--sukces-50); color: var(--sukces-700); border-color: #c9ecd4; }
+.etykieta.ostrzezenie { background: var(--ostrzezenie-50); color: var(--ostrzezenie-700); border-color: #f3e2b3; }
+.etykieta.blad { background: var(--blad-50); color: var(--blad-700); border-color: #f6cfcb; }
+.etykieta .kropka { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* komunikaty */
+.komunikat { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); border: 1px solid; font-size: var(--t-sm); }
+.komunikat svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.komunikat strong { display: block; }
+.komunikat p { margin: 0; }
+.komunikat.info { background: var(--oaza-50); border-color: var(--oaza-100); color: var(--oaza-700); }
+.komunikat.sukces { background: var(--sukces-50); border-color: #c9ecd4; color: var(--sukces-700); }
+.komunikat.ostrzezenie { background: var(--ostrzezenie-50); border-color: #f3e2b3; color: var(--ostrzezenie-700); }
+.blad, .komunikat.blad { color: var(--blad-700); }
+.komunikat.blad { background: var(--blad-50); border-color: #f6cfcb; }
+.pusto { display: grid; justify-items: center; gap: var(--s-2); padding: var(--s-12) var(--s-6); text-align: center; color: var(--tekst-2); border: 1px dashed var(--ramka-mocna); border-radius: var(--r-lg); background: var(--powierzchnia); }
+.pusto svg { width: 40px; height: 40px; color: var(--kamien-400); }
+.pusto strong { color: var(--tekst); font-size: var(--t-lg); }
+.licznik { margin: 0 0 var(--s-4); font-size: var(--t-sm); color: var(--tekst-2); }
+
+/* toast */
+.toast { position: fixed; right: var(--s-6); bottom: var(--s-6); display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-md);
+  background: var(--kamien-900); color: #fff; font-size: var(--t-sm); box-shadow: var(--cien-3); opacity: 0; transform: translateY(.5rem); transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast::before { content: ""; width: 20px; height: 20px; border-radius: 50%; flex: none; background: var(--sukces-600) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5'/%3E%3C/svg%3E") center/100%; }
+.toast.widoczny { opacity: 1; transform: none; }
+
+/* tabela */
+.tabela-ramka { overflow: auto; background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); }
+.tabela { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.tabela th { position: sticky; top: 0; padding: var(--s-3) var(--s-4); text-align: left; font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--tekst-3); background: var(--kamien-50); border-bottom: 1px solid var(--ramka); }
+.tabela td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--kamien-100); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela tbody tr:hover { background: var(--kamien-50); }
+.tabela .liczba { text-align: right; font-variant-numeric: tabular-nums; }
+.miniatura { width: 40px; height: 40px; object-fit: cover; border-radius: var(--r-sm); display: block; }
+.brak-zdjecia { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--powierzchnia-2); color: var(--kamien-400); }
+.brak-zdjecia svg { width: 18px; height: 18px; }
+.mono { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--tekst-2); }
+
+/* lista pakowania */
+.pakowanie { list-style: none; margin: 0; padding: 0; background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); max-width: 460px; }
+.pakowanie li { border-bottom: 1px solid var(--kamien-100); }
+.pakowanie li:last-child { border-bottom: 0; }
+.pakowanie label.check { display: flex; padding: var(--s-3) var(--s-4); }
+.pakowanie label.check:has(:checked) { color: var(--tekst-3); text-decoration: line-through; text-decoration-color: var(--kamien-400); }
+
+/* postęp (zbiórka, pakowanie) */
+progress { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border: 0; border-radius: var(--r-pelny); background: var(--kamien-200); overflow: hidden; accent-color: var(--marka); }
+progress::-webkit-progress-bar { background: var(--kamien-200); border-radius: var(--r-pelny); }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--ochra-400), var(--ochra-600)); border-radius: var(--r-pelny); }
+progress::-moz-progress-bar { background: linear-gradient(90deg, var(--ochra-400), var(--ochra-600)); border-radius: var(--r-pelny); }
+.zbiorka { display: grid; gap: var(--s-3); }
+.zbiorka .kwota { font-family: var(--font-tytul); font-size: var(--t-3xl); font-weight: 600; line-height: 1; }
+.zbiorka .z-celu { color: var(--tekst-2); font-size: var(--t-sm); }
+
+/* koszyk */
+.koszyk { list-style: none; margin: 0; padding: 0; background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); }
+.koszyk li { display: grid; grid-template-columns: 56px 1fr auto auto auto; align-items: center; gap: var(--s-4); padding: var(--s-4); border-bottom: 1px solid var(--kamien-100); }
+.koszyk li:last-child { border-bottom: 0; }
+.koszyk .okladka { width: 56px; height: 56px; border-radius: var(--r-md); }
+.koszyk .okladka span { font-size: 1.4rem; }
+.koszyk h2 { margin: 0; font-size: var(--t-md); }
+.koszyk .cena-szt { font-size: var(--t-sm); color: var(--tekst-2); }
+.koszyk label { flex-direction: row; align-items: center; gap: var(--s-2); color: var(--tekst-2); }
+.koszyk input { width: 4.5rem; text-align: center; }
+.wartosc { min-width: 6rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.podsumowanie { display: grid; gap: var(--s-2); padding: var(--s-5); background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); }
+.podsumowanie p { display: flex; justify-content: space-between; margin: 0; font-size: var(--t-sm); color: var(--tekst-2); font-variant-numeric: tabular-nums; }
+.podsumowanie .rabat { color: var(--sukces-700); }
+.podsumowanie .suma { padding-top: var(--s-3); margin-top: var(--s-1); border-top: 1px solid var(--ramka); font-size: var(--t-xl); font-weight: 700; color: var(--tekst); }
+
+/* ramka banku */
+iframe.bank, .bank { width: 100%; max-width: 440px; height: 230px; border: 1px solid var(--ramka); border-radius: var(--r-lg); background: var(--powierzchnia); box-shadow: var(--cien-2); }
+
+/* sukces (zgłoszenie przyjęte) */
+.potwierdzenie { display: grid; justify-items: center; gap: var(--s-3); max-width: 520px; margin: var(--s-8) auto; padding: var(--s-10) var(--s-8); text-align: center; }
+.potwierdzenie .znak { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--sukces-50); color: var(--sukces-600); }
+.potwierdzenie .znak svg { width: 32px; height: 32px; }
+.potwierdzenie .numer { font-family: var(--font-mono); font-size: var(--t-2xl); font-weight: 700; letter-spacing: .04em; padding: var(--s-2) var(--s-4); border-radius: var(--r-md); background: var(--powierzchnia-2); font-variant-numeric: tabular-nums; }
+
+/* wąski ekran */
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; height: auto; min-height: 60px; padding: var(--s-2) var(--s-4); }
+  .top nav { display: none; order: 4; width: 100%; flex-direction: column; align-items: stretch; margin: 0; padding: var(--s-2) 0 var(--s-3); }
+  .top nav.otwarte { display: flex; }
+  .top nav a { padding: var(--s-3); border-radius: var(--r-md); }
+  .przycisk-menu { display: inline-flex; height: 36px; padding: 0 var(--s-3); background: rgb(255 255 255 / .1); box-shadow: none; }
+  .koszyk-link .napis { display: none; }
+  main { padding: var(--s-6) var(--s-4) var(--s-12); }
+  h1 { font-size: var(--t-3xl); }
+  .koszyk li { grid-template-columns: 48px 1fr auto; }
+  .koszyk li .cena-szt, .koszyk li label { grid-column: 2; }
+}
+
+/* ================= PREZENTACJA (ds-) ================= */
+.ds { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.ds-menu { position: sticky; top: 0; height: 100vh; overflow: auto; padding: var(--s-6) var(--s-4); border-right: 1px solid var(--ramka); background: var(--powierzchnia); }
+.ds-menu .ds-marka { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-6); font-family: var(--font-tytul); font-size: var(--t-lg); font-weight: 600; }
+.ds-menu .ds-marka svg { width: 28px; height: 28px; }
+.ds-menu p { margin: var(--s-5) var(--s-2) var(--s-1); font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tekst-3); }
+.ds-menu a { display: block; padding: var(--s-1) var(--s-2); border-radius: var(--r-sm); color: var(--tekst-2); text-decoration: none; font-size: var(--t-sm); }
+.ds-menu a:hover { background: var(--powierzchnia-2); color: var(--tekst); }
+.ds-tresc { min-width: 0; padding: var(--s-10) var(--s-10) var(--s-16); max-width: 1180px; }
+.ds-sekcja { padding-top: var(--s-10); margin-top: var(--s-10); border-top: 1px solid var(--ramka); scroll-margin-top: var(--s-4); }
+.ds-sekcja > h2 { font-size: var(--t-3xl); }
+.ds-sekcja > p.ds-opis { margin: 0 0 var(--s-6); max-width: 70ch; color: var(--tekst-2); }
+.ds-pod { margin: var(--s-8) 0 var(--s-3); font-family: var(--font); font-size: var(--t-sm); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--tekst-3); }
+.ds-wiersz { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.ds-plotno { padding: var(--s-6); background: var(--tlo); border: 1px solid var(--ramka); border-radius: var(--r-lg); }
+.ds-plotno.biale { background: var(--powierzchnia); }
+.ds-siatka { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.ds-uwaga { font-size: var(--t-xs); color: var(--tekst-3); margin: var(--s-2) 0 0; }
+.ds-hero { padding: var(--s-10); border-radius: var(--r-xl); color: #fff; background: radial-gradient(1200px 400px at 90% -20%, rgb(220 143 60 / .35), transparent 60%), linear-gradient(135deg, var(--kamien-900), var(--kamien-800)); }
+.ds-hero h1 { color: #fff; font-size: var(--t-5xl); margin-bottom: var(--s-3); }
+.ds-hero p { margin: 0; max-width: 62ch; color: var(--kamien-300); font-size: var(--t-lg); }
+.ds-hero .ds-wiersz { margin-top: var(--s-6); }
+.ds-hero .etykieta { background: rgb(255 255 255 / .08); color: var(--kamien-200); border-color: rgb(255 255 255 / .14); }
+/* paleta */
+.ds-paleta { display: grid; grid-template-columns: repeat(10, 1fr); border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--ramka); }
+.ds-paleta div { height: 64px; padding: var(--s-2); display: flex; flex-direction: column; justify-content: flex-end; font: 500 11px/1.3 var(--font-mono); }
+.ds-role { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s-3); }
+.ds-rola { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3); border: 1px solid var(--ramka); border-radius: var(--r-md); background: var(--powierzchnia); font-size: var(--t-sm); }
+.ds-rola i { width: 36px; height: 36px; border-radius: var(--r-sm); border: 1px solid rgb(0 0 0 / .08); flex: none; }
+.ds-rola code { display: block; background: none; padding: 0; color: var(--tekst-3); font-size: 11px; }
+/* typografia */
+.ds-typo { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: var(--s-2) var(--s-6); }
+.ds-typo > code { background: none; padding: 0; color: var(--tekst-3); font-size: 12px; }
+.ds-typo > div { margin: 0; }
+/* odstępy, promienie, cienie */
+.ds-odstep { display: flex; align-items: center; gap: var(--s-3); font: 12px var(--font-mono); color: var(--tekst-2); }
+.ds-odstep i { display: block; height: 14px; background: var(--ochra-300); border-radius: 3px; }
+.ds-kafel { display: grid; place-items: center; height: 96px; background: var(--powierzchnia); border: 1px solid var(--ramka); font: 12px var(--font-mono); color: var(--tekst-2); }
+/* makiety */
+.ds-ekran { overflow: hidden; border: 1px solid var(--ramka-mocna); border-radius: var(--r-lg); box-shadow: var(--cien-3); background: var(--tlo); }
+.ds-ekran .ds-pasek { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--s-3); background: var(--kamien-200); }
+.ds-ekran .ds-pasek i { width: 10px; height: 10px; border-radius: 50%; background: var(--kamien-400); }
+.ds-ekran .ds-pasek span { margin-left: var(--s-3); padding: 2px var(--s-3); border-radius: var(--r-sm); background: var(--kamien-50); font: 11px var(--font-mono); color: var(--tekst-2); }
+.ds-ekran .top { position: static; }
+.ds-ekran main { padding-top: var(--s-8); }
+.ds-ekran .toast { position: absolute; }
+.ds-porownanie { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+.ds-porownanie figure { margin: 0; }
+.ds-porownanie figcaption { margin-bottom: var(--s-2); font-size: var(--t-sm); font-weight: 600; color: var(--tekst-2); }
+.ds-stare { font: 16px/1.5 system-ui, sans-serif; background: #f6efe3; border: 1px solid var(--ramka); border-radius: var(--r-md); overflow: hidden; color: #2b2118; }
+.ds-stare .s-top { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; background: linear-gradient(90deg, #5c3a10, #9a5b13); }
+.ds-stare .s-top a { color: #fff; margin-left: .8rem; font-size: 14px; }
+.ds-stare .s-top b { color: #fff; }
+.ds-stare .s-main { padding: .5rem 1rem 1rem; }
+.ds-stare h1 { font: 700 2rem system-ui, sans-serif; margin: .6rem 0; color: #2b2118; }
+.ds-stare .s-karta { background: #fff; border-radius: .6rem; padding: .9rem 1rem; box-shadow: 0 1px 3px rgb(0 0 0 / .08); width: 200px; }
+.ds-stare .s-karta h2 { font: 700 1.1rem system-ui, sans-serif; margin: 0 0 .25rem; }
+.ds-stare .s-btn { display: inline-block; padding: .45rem .9rem; border-radius: .4rem; background: #9a5b13; color: #fff; font-size: 15px; }
+.ds-start-sekcje { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); margin-top: var(--s-8); }
+.ds-start-sekcje a { display: grid; gap: var(--s-2); padding: var(--s-5); color: inherit; text-decoration: none; background: var(--powierzchnia); border: 1px solid var(--ramka); border-radius: var(--r-lg); box-shadow: var(--cien-1); transition: box-shadow .2s, transform .2s; }
+.ds-start-sekcje a:hover { box-shadow: var(--cien-2); transform: translateY(-2px); }
+.ds-start-sekcje .ikona { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--marka-tlo); color: var(--marka); }
+.ds-start-sekcje .ikona.oaza { background: var(--oaza-50); color: var(--oaza-600); }
+.ds-start-sekcje svg { width: 20px; height: 20px; }
+.ds-start-sekcje h3 { margin: var(--s-1) 0 0; font-size: var(--t-lg); }
+.ds-start-sekcje p { margin: 0; color: var(--tekst-2); font-size: var(--t-sm); }
+.ds-start-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-8); align-items: center; padding: var(--s-10); border-radius: var(--r-xl); color: #fff;
+  background: radial-gradient(700px 300px at 100% 0%, rgb(220 143 60 / .4), transparent 60%), radial-gradient(500px 300px at 0% 100%, rgb(20 128 105 / .35), transparent 60%), var(--kamien-900); }
+.ds-start-hero h1 { color: #fff; font-size: var(--t-5xl); }
+.ds-start-hero p { color: var(--kamien-300); font-size: var(--t-lg); margin: 0 0 var(--s-6); }
+.ds-start-hero .panel { color: var(--tekst); }
+.ds-dwie { display: grid; grid-template-columns: 1fr 340px; gap: var(--s-6); align-items: start; }
+@media (max-width: 1000px) { .ds { grid-template-columns: 1fr; } .ds-menu { position: static; height: auto; } .ds-porownanie, .ds-start-hero, .ds-dwie, .ds-start-sekcje { grid-template-columns: 1fr; } .ds-tresc { padding: var(--s-6); } }
+</style>
+</head>
+<body>
+
+<!-- ikony (jeden zestaw, kreska 1.8 px) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#c87420"/><path d="M8 23l6-12 4 7 2-3 4 8z" fill="#fdf7ee"/><circle cx="22" cy="10" r="2.4" fill="#fdf7ee"/></symbol>
+    <symbol id="i-koszyk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.4 9.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></symbol>
+    <symbol id="i-szukaj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-pinezka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></symbol>
+    <symbol id="i-uwaga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+    <symbol id="i-pobierz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-zdjecie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/></symbol>
+    <symbol id="i-plecak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a5 5 0 0 1 10 0v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M10 4.5V3h4v1.5M9.5 13h5v4h-5z"/></symbol>
+    <symbol id="i-serce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-kosz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-lupa-pusto" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="17" r="10"/><path d="M34 34l-9.5-9.5M13 17h8"/></symbol>
+  </defs>
+</svg>
+
+<div class="ds">
+  <aside class="ds-menu">
+    <div class="ds-marka"><svg><use href="#i-logo"/></svg> Wyprawa DS</div>
+    <p>Podstawy</p>
+    <a href="#kierunek">Kierunek</a>
+    <a href="#kolory">Kolory</a>
+    <a href="#typografia">Typografia</a>
+    <a href="#odstepy">Odstępy, promienie, cienie</a>
+    <a href="#ikony">Ikony</a>
+    <p>Komponenty</p>
+    <a href="#naglowek">Nagłówek i menu</a>
+    <a href="#przyciski">Przyciski</a>
+    <a href="#pola">Pola formularzy</a>
+    <a href="#etykiety">Etykiety i licznik</a>
+    <a href="#komunikaty">Komunikaty i toast</a>
+    <a href="#karty">Karty replik</a>
+    <a href="#tabela">Tabela</a>
+    <a href="#listy">Pakowanie i koszyk</a>
+    <a href="#postep">Zbiórka i bank</a>
+    <p>Układ</p>
+    <a href="#przed-po">Przed i po</a>
+    <a href="#ekran-start">Ekran: Start</a>
+    <a href="#ekran-sklep">Ekran: Sklep</a>
+    <a href="#ekran-koszyk">Ekran: Koszyk</a>
+    <a href="#ekran-zgloszenie">Ekran: Zgłoszenie</a>
+    <a href="#ekran-teren">Ekran: Teren</a>
+    <a href="#wdrozenie">Wdrożenie</a>
+  </aside>
+
+  <div class="ds-tresc">
+
+    <header class="ds-hero">
+      <h1>Wyprawa: design system</h1>
+      <p>Propozycja nowego wyglądu aplikacji do ćwiczeń: ciepłe kolory pustyni i papieru polowego, szeryfowe tytuły jak w dzienniku wyprawy, spokojne komponenty jak w nowoczesnej aplikacji SaaS.</p>
+      <div class="ds-wiersz">
+        <span class="etykieta">Bez zewnętrznych fontów</span>
+        <span class="etykieta">Te same klasy i role co dziś</span>
+        <span class="etykieta">WCAG AA dla tekstu</span>
+      </div>
+    </header>
+
+    <!-- ===== KIERUNEK ===== -->
+    <section class="ds-sekcja" id="kierunek">
+      <h2>Kierunek</h2>
+      <p class="ds-opis">Dziś Wyprawa ma brązowy pasek z gradientem, linki zamiast przycisków nawigacji i białe prostokąty na beżowym tle. Nowy wygląd zostawia ciepły charakter, ale porządkuje go według kilku zasad.</p>
+      <div class="ds-siatka">
+        <div class="panel"><h3>Ciemny, spokojny nagłówek</h3><p class="ds-uwaga" style="font-size:var(--t-sm)">Prawie czarny kamień zamiast gradientu. Menu jako „pigułki”, aktywna strona podświetlona tłem, koszyk jako osobny przycisk z licznikiem.</p></div>
+        <div class="panel"><h3>Ochra tylko do akcji</h3><p class="ds-uwaga" style="font-size:var(--t-sm)">Kolor marki ma przycisk główny, link i licznik. Reszta interfejsu jest w ciepłych szarościach, więc od razu widać, co się klika.</p></div>
+        <div class="panel"><h3>Szeryf w tytułach</h3><p class="ds-uwaga" style="font-size:var(--t-sm)">Tytuły stron i kart w kroju szeryfowym (jak notatnik archeologa), cała reszta w kroju systemowym. Zero pobierania fontów.</p></div>
+        <div class="panel"><h3>Panele z ramką i cieniem</h3><p class="ds-uwaga" style="font-size:var(--t-sm)">Każda grupa treści (filtry, lista, tabela, podsumowanie) to panel: biała powierzchnia, cienka ramka, delikatny cień, promień 14 px.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== KOLORY ===== -->
+    <section class="ds-sekcja" id="kolory">
+      <h2>Kolory</h2>
+      <p class="ds-opis">Trzy palety i kolory stanów. Komponenty nie używają palet wprost, tylko ról (<code>--marka</code>, <code>--tekst-2</code>, <code>--ramka</code>…), więc zmiana odcienia to jedna linijka.</p>
+
+      <h3 class="ds-pod">Ochra: marka</h3>
+      <div class="ds-paleta" id="p-ochra"></div>
+      <h3 class="ds-pod">Kamień: tła, tekst, ramki</h3>
+      <div class="ds-paleta" id="p-kamien"></div>
+      <h3 class="ds-pod">Oaza i stany</h3>
+      <div class="ds-paleta" style="grid-template-columns:repeat(9,1fr)">
+        <div style="background:var(--oaza-50)">oaza-50</div><div style="background:var(--oaza-500);color:#fff">oaza-500</div><div style="background:var(--oaza-700);color:#fff">oaza-700</div>
+        <div style="background:var(--sukces-50)">sukces-50</div><div style="background:var(--sukces-600);color:#fff">sukces-600</div>
+        <div style="background:var(--ostrzezenie-50)">ostrz.-50</div><div style="background:var(--ostrzezenie-600);color:#fff">ostrz.-600</div>
+        <div style="background:var(--blad-50)">blad-50</div><div style="background:var(--blad-600);color:#fff">blad-600</div>
+      </div>
+
+      <h3 class="ds-pod">Role</h3>
+      <div class="ds-role">
+        <div class="ds-rola"><i style="background:var(--tlo)"></i><div>Tło strony<code>--tlo</code></div></div>
+        <div class="ds-rola"><i style="background:var(--powierzchnia)"></i><div>Powierzchnia<code>--powierzchnia</code></div></div>
+        <div class="ds-rola"><i style="background:var(--powierzchnia-2)"></i><div>Powierzchnia 2<code>--powierzchnia-2</code></div></div>
+        <div class="ds-rola"><i style="background:var(--ramka)"></i><div>Ramka<code>--ramka</code></div></div>
+        <div class="ds-rola"><i style="background:var(--tekst)"></i><div>Tekst<code>--tekst</code></div></div>
+        <div class="ds-rola"><i style="background:var(--tekst-2)"></i><div>Tekst drugi<code>--tekst-2</code></div></div>
+        <div class="ds-rola"><i style="background:var(--marka)"></i><div>Marka<code>--marka</code></div></div>
+        <div class="ds-rola"><i style="background:var(--link)"></i><div>Link<code>--link</code></div></div>
+        <div class="ds-rola"><i style="background:var(--naglowek-tlo)"></i><div>Nagłówek<code>--naglowek-tlo</code></div></div>
+      </div>
+    </section>
+
+    <!-- ===== TYPOGRAFIA ===== -->
+    <section class="ds-sekcja" id="typografia">
+      <h2>Typografia</h2>
+      <p class="ds-opis">Tytuły: szeryf systemowy (Iowan Old Style na Macu, Palatino w Windows, Georgia jako zapas). Tekst: krój systemowy. Liczby (ceny, licznik, numer zgłoszenia) mają cyfry o stałej szerokości, więc nie skaczą przy zmianie.</p>
+      <div class="ds-plotno biale ds-typo">
+        <code>5xl · 52 · tytuł</code><div style="font:600 var(--t-5xl)/1.1 var(--font-tytul)">Wyprawa</div>
+        <code>4xl · 40 · h1</code><div style="font:600 var(--t-4xl)/1.15 var(--font-tytul)">Lista pakowania</div>
+        <code>2xl · 24 · h2</code><div style="font:600 var(--t-2xl)/1.2 var(--font-tytul)">Nowe znalezisko</div>
+        <code>xl · 20 · h3, cena</code><div style="font:600 var(--t-xl)/1.3 var(--font-tytul)">Złota maska <span style="font:700 var(--t-xl) var(--font);margin-left:1rem">249,00 zł</span></div>
+        <code>lg · 18 · wstęp</code><div style="font-size:var(--t-lg);color:var(--tekst-2)">Fundatorzy finansują sezon wykopalisk. Każda wpłata przybliża wyjazd.</div>
+        <code>md · 16 · tekst</code><div>System wyprawy archeologicznej: sklep z replikami znalezisk, wsparcie fundatorów i praca w terenie.</div>
+        <code>sm · 14 · etykiety</code><div style="font-size:var(--t-sm);font-weight:500">Imię i nazwisko · Kontynent · Kwota wpłaty</div>
+        <code>xs · 12 · pomoc</code><div style="font-size:var(--t-xs);color:var(--tekst-3)">Pierwszy wiersz pliku to nagłówek: nazwa;stanowisko;opis</div>
+        <code>mono · numery</code><div style="font:700 var(--t-xl) var(--font-mono)">ZG-1001 · 52.7853, 17.7353</div>
+      </div>
+    </section>
+
+    <!-- ===== ODSTĘPY ===== -->
+    <section class="ds-sekcja" id="odstepy">
+      <h2>Odstępy, promienie, cienie</h2>
+      <p class="ds-opis">Siatka 4 px. W panelach 16–24 px, między sekcjami strony 32–48 px.</p>
+      <div class="ds-siatka">
+        <div class="ds-plotno biale" style="display:grid;gap:8px">
+          <div class="ds-odstep"><i style="width:4px"></i>s-1 · 4</div>
+          <div class="ds-odstep"><i style="width:8px"></i>s-2 · 8</div>
+          <div class="ds-odstep"><i style="width:12px"></i>s-3 · 12</div>
+          <div class="ds-odstep"><i style="width:16px"></i>s-4 · 16</div>
+          <div class="ds-odstep"><i style="width:24px"></i>s-6 · 24</div>
+          <div class="ds-odstep"><i style="width:32px"></i>s-8 · 32</div>
+          <div class="ds-odstep"><i style="width:48px"></i>s-12 · 48</div>
+          <div class="ds-odstep"><i style="width:64px"></i>s-16 · 64</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ds-kafel" style="border-radius:var(--r-sm)">r-sm · 6</div>
+          <div class="ds-kafel" style="border-radius:var(--r-md)">r-md · 10</div>
+          <div class="ds-kafel" style="border-radius:var(--r-lg)">r-lg · 14</div>
+          <div class="ds-kafel" style="border-radius:var(--r-xl)">r-xl · 20</div>
+        </div>
+        <div style="display:grid;gap:16px;padding:8px">
+          <div class="ds-kafel" style="height:64px;border-radius:var(--r-md);border:0;box-shadow:var(--cien-1)">cien-1 · panele</div>
+          <div class="ds-kafel" style="height:64px;border-radius:var(--r-md);border:0;box-shadow:var(--cien-2)">cien-2 · najechanie</div>
+          <div class="ds-kafel" style="height:64px;border-radius:var(--r-md);border:0;box-shadow:var(--cien-3)">cien-3 · toast, okna</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IKONY ===== -->
+    <section class="ds-sekcja" id="ikony">
+      <h2>Ikony</h2>
+      <p class="ds-opis">Jeden zestaw liniowych ikon SVG (kreska 1,8 px, 24×24) wpisany w aplikację, bez bibliotek. Ikona zawsze stoi obok tekstu albo ma <code>aria-label</code>.</p>
+      <div class="ds-plotno biale ds-wiersz" style="gap:28px;color:var(--tekst-2)" id="ikony-lista"></div>
+    </section>
+
+    <!-- ===== NAGŁÓWEK ===== -->
+    <section class="ds-sekcja" id="naglowek">
+      <h2>Nagłówek i menu</h2>
+      <p class="ds-opis">Logo, menu główne (<code>nav aria-label="Menu główne"</code>), koszyk z licznikiem (<code>data-testid="cart-count"</code>) i konto. Aktywna strona ma <code>aria-current="page"</code>, które NavLink dodaje sam.</p>
+      <h3 class="ds-pod">Gość</h3>
+      <div class="ds-ekran"><header class="top">
+        <a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+        <nav aria-label="Menu główne (wzór)"><a href="#" aria-current="page">Pakowanie</a><a href="#">Sklep</a><a href="#">Zgłoszenie</a><a href="#">Wsparcie</a></nav>
+        <div class="narzedzia"><a class="koszyk-link" href="#"><svg><use href="#i-koszyk"/></svg><span class="napis">Koszyk</span><span class="badge">3</span></a><a class="button maly" href="#">Zaloguj</a></div>
+      </header></div>
+      <h3 class="ds-pod">Zalogowana kierowniczka</h3>
+      <div class="ds-ekran"><header class="top">
+        <a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+        <nav aria-label="Menu główne (wzór 2)"><a href="#">Pakowanie</a><a href="#">Sklep</a><a href="#">Zgłoszenie</a><a href="#">Wsparcie</a><a href="#" aria-current="page">Teren</a><a href="#">Pracownia</a></nav>
+        <div class="narzedzia"><a class="koszyk-link" href="#"><svg><use href="#i-koszyk"/></svg><span class="napis">Koszyk</span><span class="badge">0</span></a>
+          <span class="konto"><span class="awatar">A</span><span>Anna</span><button type="button" class="link">Wyloguj</button></span></div>
+      </header></div>
+      <h3 class="ds-pod">Wąski ekran (menu rozwinięte)</h3>
+      <div class="ds-ekran" style="max-width:390px"><header class="top" style="flex-wrap:wrap;height:auto;padding:8px 16px">
+        <a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+        <div class="narzedzia"><a class="koszyk-link" href="#"><svg><use href="#i-koszyk"/></svg><span class="badge">3</span></a>
+          <button type="button" style="height:36px;padding:0 12px;background:rgb(255 255 255 / .1);box-shadow:none" aria-expanded="true"><svg><use href="#i-menu"/></svg>Menu</button></div>
+        <nav aria-label="Menu główne (wzór 3)" style="display:flex;order:4;width:100%;flex-direction:column;align-items:stretch;margin:0;padding:8px 0 12px">
+          <a href="#" style="border-radius:10px;padding:12px" aria-current="page">Pakowanie</a><a href="#" style="border-radius:10px;padding:12px">Sklep</a><a href="#" style="border-radius:10px;padding:12px">Zgłoszenie</a><a href="#" style="border-radius:10px;padding:12px">Wsparcie</a><a href="#" style="border-radius:10px;padding:12px">Zaloguj</a></nav>
+      </header></div>
+    </section>
+
+    <!-- ===== PRZYCISKI ===== -->
+    <section class="ds-sekcja" id="przyciski">
+      <h2>Przyciski</h2>
+      <p class="ds-opis">Główny (jeden na ekran), drugorzędny, cichy i niebezpieczny. Link wyglądający jak przycisk ma klasę <code>button</code> (np. „Przejdź do sklepu”, „Pobierz raport CSV”).</p>
+      <div class="ds-plotno">
+        <div class="ds-wiersz">
+          <button type="button">Do koszyka</button>
+          <button type="button" class="drugorzedny">Użyj lokalizacji</button>
+          <button type="button" class="cichy">Anuluj</button>
+          <button type="button" class="niebezpieczny"><svg><use href="#i-kosz"/></svg>Usuń</button>
+          <button type="button" disabled>Wysyłanie…</button>
+        </div>
+        <div class="ds-wiersz" style="margin-top:16px">
+          <a class="button duzy" href="#">Przejdź do sklepu</a>
+          <a class="button drugorzedny" href="#"><svg><use href="#i-pobierz"/></svg>Pobierz raport CSV</a>
+          <button type="button"><svg><use href="#i-plus"/></svg>Dodaj</button>
+          <button type="button" class="maly">Zastosuj</button>
+          <button type="button" class="link" style="color:var(--link)">Wyloguj (link)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POLA ===== -->
+    <section class="ds-sekcja" id="pola">
+      <h2>Pola formularzy</h2>
+      <p class="ds-opis">Etykieta nad polem, komunikat błędu pod polem (<code>aria-invalid</code> + <code>aria-describedby</code>, jak dziś). Fokus to miękka obwódka w kolorze ochry.</p>
+      <div class="ds-siatka" style="grid-template-columns:repeat(auto-fill,minmax(380px,1fr))">
+        <div class="ds-plotno biale formularz" style="max-width:none">
+          <label>Imię i nazwisko<input value="Ola Nowak"></label>
+          <label>E-mail<input value="ola@" aria-invalid="true" aria-describedby="ds-b1"><span class="blad-pola" id="ds-b1">Podaj poprawny adres e-mail.</span></label>
+          <label>Stanowisko<select><option>Biskupin (Polska)</option></select></label>
+          <label>Data wyjazdu<input type="date" value="2027-06-01"></label>
+          <label>Opis<textarea rows="2" placeholder="Co znaleziono, gdzie, w jakiej warstwie"></textarea><span class="podpowiedz">Krótko, jedno-dwa zdania.</span></label>
+        </div>
+        <div class="ds-plotno biale formularz" style="max-width:none">
+          <fieldset><legend>Rola w wyprawie</legend>
+            <label class="check"><input type="radio" name="ds-r" checked> Archeolog</label>
+            <label class="check"><input type="radio" name="ds-r"> Fotograf</label>
+            <label class="check"><input type="radio" name="ds-r"> Wolontariusz</label>
+          </fieldset>
+          <fieldset aria-invalid="true"><legend>Rola w wyprawie (błąd)</legend>
+            <label class="check"><input type="radio" name="ds-r2"> Archeolog</label>
+            <span class="blad-pola">Wybierz rolę w wyprawie.</span>
+          </fieldset>
+          <label class="check"><input type="checkbox" checked> Akceptuję regulamin wyprawy</label>
+          <label>Zdjęcie<input type="file"></label>
+          <label>Szukaj<span class="pole-ikona"><svg><use href="#i-szukaj"/></svg><input type="search" placeholder="np. maska"></span></label>
+        </div>
+      </div>
+      <h3 class="ds-pod">Pasek filtrów (Sklep, Pakowanie, Koszyk: kod rabatowy)</h3>
+      <form class="filters" role="search" onsubmit="return false">
+        <label>Szukaj<span class="pole-ikona"><svg><use href="#i-szukaj"/></svg><input type="search" name="q" placeholder="Nazwa repliki"></span></label>
+        <label>Kontynent<select><option>Wszystkie</option><option>Afryka</option></select></label>
+        <button type="submit">Szukaj</button>
+      </form>
+    </section>
+
+    <!-- ===== ETYKIETY ===== -->
+    <section class="ds-sekcja" id="etykiety">
+      <h2>Etykiety i licznik</h2>
+      <p class="ds-opis">Etykiety opisują stan (rola, kontynent, status zgłoszenia). Licznik (<code>badge</code>) to tylko liczba.</p>
+      <div class="ds-plotno biale ds-wiersz">
+        <span class="etykieta">Biskupin</span>
+        <span class="etykieta marka">Archeolog</span>
+        <span class="etykieta oaza">Kierowniczka</span>
+        <span class="etykieta sukces"><span class="kropka"></span>Spakowano</span>
+        <span class="etykieta ostrzezenie"><span class="kropka"></span>Czeka na zdjęcie</span>
+        <span class="etykieta blad"><span class="kropka"></span>Odrzucone</span>
+        <span class="badge">3</span><span class="badge">12</span>
+      </div>
+    </section>
+
+    <!-- ===== KOMUNIKATY ===== -->
+    <section class="ds-sekcja" id="komunikaty">
+      <h2>Komunikaty i toast</h2>
+      <p class="ds-opis">Błąd z <code>role="alert"</code> zostaje klasą <code>blad</code>; w panelu dostaje ramkę i ikonę. Pusta lista ma własny stan zamiast samego zdania.</p>
+      <div class="ds-siatka">
+        <div style="display:grid;gap:12px">
+          <div class="komunikat info"><svg><use href="#i-info"/></svg><p>Teren i Pracownia są dostępne dla ekipy wyprawy po zalogowaniu.</p></div>
+          <div class="komunikat sukces"><svg><use href="#i-ok"/></svg><p><strong>Dziękujemy!</strong>Wpłata 50,00 zł przyjęta.</p></div>
+          <div class="komunikat ostrzezenie"><svg><use href="#i-uwaga"/></svg><p>Wpłata anulowana.</p></div>
+          <p class="komunikat blad" role="alert"><svg><use href="#i-uwaga"/></svg>Nie udało się pobrać replik. Spróbuj ponownie.</p>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div class="pusto"><svg><use href="#i-lupa-pusto"/></svg><strong>Brak replik dla tych warunków</strong><span>Zmień frazę albo wybierz inny kontynent.</span></div>
+          <div style="position:relative;height:72px"><div class="toast widoczny" role="status" style="position:absolute;right:0;bottom:0">Dodano do koszyka: Złota maska</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KARTY ===== -->
+    <section class="ds-sekcja" id="karty">
+      <h2>Karty replik</h2>
+      <p class="ds-opis">Repliki nie mają zdjęć, więc okładka to wzór w kolorze kontynentu z inicjałem. Cała karta prowadzi do repliki, przycisk „Do koszyka” działa osobno. Struktura jak dziś: <code>li.karta</code> → <code>h2 &gt; a</code>, <code>.miejsce</code>, <code>.cena</code>, <code>button</code>.</p>
+      <ul class="karty" id="karty-wzor" aria-label="Repliki (wzór)"></ul>
+      <h3 class="ds-pod">Karta repliki (strona /sklep/maska)</h3>
+      <article class="replika panel" style="display:grid;grid-template-columns:280px 1fr;gap:28px;padding:20px;max-width:820px">
+        <div class="okladka o-afryka" style="border-radius:var(--r-md);aspect-ratio:1"><span>Z</span></div>
+        <div>
+          <p class="miejsce"><svg><use href="#i-pinezka"/></svg>Dolina Królów, Egipt · Afryka</p>
+          <h1 style="font-size:var(--t-3xl)">Złota maska</h1>
+          <p class="cena" style="font-size:var(--t-2xl);margin-bottom:16px">249,00 zł</p>
+          <p style="color:var(--tekst-2)">Replika maski pośmiertnej faraona. Howard Carter, 1922: „Widzę cudowne rzeczy”.</p>
+          <button type="button" class="duzy"><svg><use href="#i-koszyk"/></svg>Do koszyka</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== TABELA ===== -->
+    <section class="ds-sekcja" id="tabela">
+      <h2>Tabela</h2>
+      <p class="ds-opis">Znaleziska w Terenie. Tabela w panelu z przewijaniem, nagłówki małymi literami kapitalikowymi, wiersz podświetla się po najechaniu.</p>
+      <div class="tabela-ramka">
+        <table class="tabela" aria-label="Znaleziska (wzór)">
+          <thead><tr><th>Zdjęcie</th><th>Nazwa</th><th>Stanowisko</th><th>Autor</th><th>Lokalizacja</th></tr></thead>
+          <tbody>
+            <tr><td><span class="brak-zdjecia"><svg><use href="#i-zdjecie"/></svg></span></td><td><strong>Grot strzały</strong></td><td><span class="etykieta">Biskupin</span></td><td>Ola Nowak</td><td class="mono">52.7853, 17.7353</td></tr>
+            <tr><td><span class="okladka o-europa" style="width:40px;height:40px;border-radius:6px"><span style="font-size:1rem">F</span></span></td><td><strong>Fragment naczynia</strong></td><td><span class="etykieta">Biskupin</span></td><td>Ola Nowak</td><td class="mono">52.7855, 17.7349</td></tr>
+            <tr><td><span class="okladka o-afryka" style="width:40px;height:40px;border-radius:6px"><span style="font-size:1rem">P</span></span></td><td><strong>Paciorek szklany</strong></td><td><span class="etykieta">Dolina Królów</span></td><td>Jan Kos</td><td class="mono">25.7402, 32.6014</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== LISTY ===== -->
+    <section class="ds-sekcja" id="listy">
+      <h2>Lista pakowania i koszyk</h2>
+      <div class="ds-siatka" style="grid-template-columns:minmax(260px,420px) 1fr">
+        <div>
+          <h3 class="ds-pod" style="margin-top:0">Pakowanie</h3>
+          <p class="licznik" style="display:flex;justify-content:space-between"><span>Spakowano 1 z 3</span><span>33%</span></p>
+          <progress max="3" value="1" style="margin-bottom:12px" aria-label="Postęp pakowania (wzór)"></progress>
+          <ul class="pakowanie" aria-label="Lista pakowania (wzór)">
+            <li><label class="check"><input type="checkbox" checked> Laptop</label></li>
+            <li><label class="check"><input type="checkbox"> Kapelusz</label></li>
+            <li><label class="check"><input type="checkbox"> Pędzel</label></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-pod" style="margin-top:0">Koszyk</h3>
+          <ul class="koszyk" aria-label="Pozycje w koszyku (wzór)">
+            <li><span class="okladka o-afryka"><span>Z</span></span><div><h2>Złota maska</h2><span class="cena-szt">249,00 zł / szt.</span></div><label>Ilość<input type="number" value="2"></label><span class="wartosc">498,00 zł</span><button type="button" class="cichy maly" aria-label="Usuń"><svg><use href="#i-kosz"/></svg></button></li>
+            <li><span class="okladka o-ameryka"><span>L</span></span><div><h2>Lama</h2><span class="cena-szt">69,00 zł / szt.</span></div><label>Ilość<input type="number" value="1"></label><span class="wartosc">69,00 zł</span><button type="button" class="cichy maly" aria-label="Usuń"><svg><use href="#i-kosz"/></svg></button></li>
+          </ul>
+        </div>
+      </div>
+      <p class="ds-uwaga">Uwaga dla testów: dziś przycisk usuwania ma nazwę „Usuń” z tekstu; ikona bez tekstu musi mieć <code>aria-label="Usuń"</code>, żeby <code>getByRole('button', { name: 'Usuń' })</code> dalej działało.</p>
+    </section>
+
+    <!-- ===== POSTĘP ===== -->
+    <section class="ds-sekcja" id="postep">
+      <h2>Zbiórka i bank</h2>
+      <div class="ds-siatka">
+        <div class="panel zbiorka">
+          <span class="etykieta oaza" style="justify-self:start">Sezon 2027</span>
+          <div><span class="kwota">12 400 zł</span> <span class="z-celu">z 20 000 zł</span></div>
+          <progress max="20000" value="12400" aria-label="Zbiórka (wzór)"></progress>
+          <p class="licznik" style="margin:0">62% celu · 148 fundatorów</p>
+          <form class="ds-wiersz" onsubmit="return false" style="margin-top:8px;align-items:flex-end">
+            <label style="flex:1">Kwota wpłaty<input type="number" value="50"></label><button type="submit"><svg><use href="#i-serce"/></svg>Wpłać</button>
+          </form>
+        </div>
+        <div class="bank" style="display:grid;place-items:center;color:var(--tekst-3);font-size:var(--t-sm)">ramka banku (iframe /bank)</div>
+      </div>
+    </section>
+
+    <!-- ===== PRZED I PO ===== -->
+    <section class="ds-sekcja" id="przed-po">
+      <h2>Przed i po</h2>
+      <p class="ds-opis">Ta sama strona Sklepu: dziś i w nowym wyglądzie.</p>
+      <div class="ds-porownanie">
+        <figure><figcaption>Dziś</figcaption>
+          <div class="ds-stare">
+            <div class="s-top"><b>Wyprawa</b><span><a>Pakowanie</a><a>Sklep</a><a>Zgłoszenie</a><a>Koszyk 3</a></span></div>
+            <div class="s-main"><h1>Sklep</h1>
+              <div style="display:flex;gap:12px"><div class="s-karta"><h2><a style="color:#7c3f0a">Złota maska</a></h2><p style="color:#6b5e50;font-size:14px;margin:0">Dolina Królów, Egipt</p><p style="font-weight:700">249,00 zł</p><span class="s-btn">Do koszyka</span></div>
+              <div class="s-karta"><h2><a style="color:#7c3f0a">Dzban</a></h2><p style="color:#6b5e50;font-size:14px;margin:0">Nag Hammadi, Egipt</p><p style="font-weight:700">89,00 zł</p><span class="s-btn">Do koszyka</span></div></div>
+            </div>
+          </div>
+        </figure>
+        <figure><figcaption>Nowy wygląd</figcaption>
+          <div class="ds-ekran" style="box-shadow:var(--cien-2)">
+            <header class="top" style="height:52px;padding:0 16px"><a class="logo" href="#" style="font-size:16px"><svg style="width:24px;height:24px"><use href="#i-logo"/></svg>Wyprawa</a>
+              <nav aria-label="wzór" style="margin-left:8px"><a href="#" style="padding:4px 10px;font-size:12px">Pakowanie</a><a href="#" aria-current="page" style="padding:4px 10px;font-size:12px">Sklep</a><a href="#" style="padding:4px 10px;font-size:12px">Zgłoszenie</a></nav>
+              <div class="narzedzia"><a class="koszyk-link" href="#" style="padding:4px 10px;font-size:12px"><svg><use href="#i-koszyk"/></svg><span class="badge">3</span></a></div></header>
+            <div style="padding:16px">
+              <h1 style="font-size:24px;margin-bottom:12px">Sklep</h1>
+              <ul class="karty" style="grid-template-columns:1fr 1fr;gap:12px" id="karty-mini" aria-label="wzór"></ul>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== EKRANY ===== -->
+    <section class="ds-sekcja" id="ekran-start">
+      <h2>Ekran: Start</h2>
+      <p class="ds-opis">Strona główna dostaje baner z celem wyprawy i stanem zbiórki oraz trzy wejścia do głównych części aplikacji. Tytuł „Wyprawa” i przycisk „Przejdź do sklepu” zostają (używają ich pierwsze testy).</p>
+      <div class="ds-ekran">
+        <div class="ds-pasek"><i></i><i></i><i></i><span>localhost:3000/</span></div>
+        <header class="top"><a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+          <nav aria-label="wzór"><a href="#">Pakowanie</a><a href="#">Sklep</a><a href="#">Zgłoszenie</a><a href="#">Wsparcie</a></nav>
+          <div class="narzedzia"><a class="koszyk-link" href="#"><svg><use href="#i-koszyk"/></svg><span class="napis">Koszyk</span><span class="badge">0</span></a><a class="button maly" href="#">Zaloguj</a></div></header>
+        <main>
+          <div class="ds-start-hero">
+            <div>
+              <span class="etykieta" style="background:rgb(255 255 255 / .08);color:var(--ochra-200);border-color:rgb(255 255 255 / .14);margin-bottom:16px">Sezon wykopalisk 2027</span>
+              <h1>Wyprawa</h1>
+              <p>System wyprawy archeologicznej: sklep z replikami znalezisk, wsparcie fundatorów i praca w terenie.</p>
+              <div class="ds-wiersz"><a class="button duzy" href="#">Przejdź do sklepu</a><a class="button duzy drugorzedny" href="#" style="background:transparent;color:#fff;border-color:rgb(255 255 255 / .25)">Zgłoś się na wyprawę</a></div>
+            </div>
+            <div class="panel zbiorka">
+              <span style="font-size:var(--t-sm);color:var(--tekst-2)">Zbiórka na sezon</span>
+              <div><span class="kwota">12 400 zł</span> <span class="z-celu">z 20 000 zł</span></div>
+              <progress max="20000" value="12400" aria-label="wzór"></progress>
+              <a href="#" style="font-size:var(--t-sm)">Wesprzyj wyprawę →</a>
+            </div>
+          </div>
+          <div class="ds-start-sekcje">
+            <a href="#"><span class="ikona"><svg><use href="#i-koszyk"/></svg></span><h3>Sklep z replikami</h3><p>Repliki słynnych znalezisk z czterech kontynentów.</p></a>
+            <a href="#"><span class="ikona oaza"><svg><use href="#i-plecak"/></svg></span><h3>Lista pakowania</h3><p>Odhacz, co już jest w plecaku przed wyjazdem.</p></a>
+            <a href="#"><span class="ikona"><svg><use href="#i-pinezka"/></svg></span><h3>Teren</h3><p>Dla ekipy: znaleziska ze zdjęciem i lokalizacją.</p></a>
+          </div>
+        </main>
+        <footer class="stopka"><div><span>Wyprawa · aplikacja do ćwiczeń ze szkolenia Playwright</span><a href="#">Regulamin zbiórki</a></div></footer>
+      </div>
+    </section>
+
+    <section class="ds-sekcja" id="ekran-sklep">
+      <h2>Ekran: Sklep</h2>
+      <div class="ds-ekran" style="position:relative">
+        <div class="ds-pasek"><i></i><i></i><i></i><span>localhost:3000/sklep?kontynent=Afryka</span></div>
+        <header class="top"><a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+          <nav aria-label="wzór"><a href="#">Pakowanie</a><a href="#" aria-current="page">Sklep</a><a href="#">Zgłoszenie</a><a href="#">Wsparcie</a></nav>
+          <div class="narzedzia"><a class="koszyk-link" href="#"><svg><use href="#i-koszyk"/></svg><span class="napis">Koszyk</span><span class="badge">3</span></a><a class="button maly" href="#">Zaloguj</a></div></header>
+        <main>
+          <div class="naglowek-strony"><p class="okruszki"><a href="#">Start</a> / Sklep</p><h1>Sklep</h1><p class="opis">Repliki znalezisk z wypraw. Dochód ze sprzedaży idzie na kolejny sezon wykopalisk.</p></div>
+          <form class="filters" role="search" onsubmit="return false">
+            <label>Szukaj<span class="pole-ikona"><svg><use href="#i-szukaj"/></svg><input type="search" placeholder="Nazwa repliki"></span></label>
+            <label>Kontynent<select><option>Afryka</option></select></label>
+            <button type="submit">Szukaj</button>
+          </form>
+          <p class="licznik">Znaleziono: 6</p>
+          <ul class="karty" id="karty-sklep" aria-label="wzór"></ul>
+        </main>
+        <div class="toast widoczny" role="status">Dodano do koszyka: Złota maska</div>
+      </div>
+    </section>
+
+    <section class="ds-sekcja" id="ekran-koszyk">
+      <h2>Ekran: Koszyk</h2>
+      <div class="ds-ekran">
+        <div class="ds-pasek"><i></i><i></i><i></i><span>localhost:3000/koszyk</span></div>
+        <header class="top"><a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+          <nav aria-label="wzór"><a href="#">Pakowanie</a><a href="#">Sklep</a><a href="#">Zgłoszenie</a><a href="#">Wsparcie</a></nav>
+          <div class="narzedzia"><a class="koszyk-link" href="#" aria-current="page"><svg><use href="#i-koszyk"/></svg><span class="napis">Koszyk</span><span class="badge">3</span></a><a class="button maly" href="#">Zaloguj</a></div></header>
+        <main>
+          <div class="naglowek-strony"><h1>Koszyk</h1></div>
+          <div class="ds-dwie">
+            <ul class="koszyk" aria-label="wzór">
+              <li><span class="okladka o-afryka"><span>Z</span></span><div><h2>Złota maska</h2><span class="cena-szt">249,00 zł / szt.</span></div><label>Ilość<input type="number" value="2"></label><span class="wartosc">498,00 zł</span><button type="button" class="cichy maly" aria-label="Usuń"><svg><use href="#i-kosz"/></svg></button></li>
+              <li><span class="okladka o-ameryka"><span>L</span></span><div><h2>Lama</h2><span class="cena-szt">69,00 zł / szt.</span></div><label>Ilość<input type="number" value="1"></label><span class="wartosc">69,00 zł</span><button type="button" class="cichy maly" aria-label="Usuń"><svg><use href="#i-kosz"/></svg></button></li>
+            </ul>
+            <div style="display:grid;gap:16px">
+              <form class="filters" onsubmit="return false" style="margin:0"><label>Kod rabatowy<input value="ODKRYWCA10"></label><button type="submit" class="drugorzedny">Zastosuj</button></form>
+              <div class="podsumowanie">
+                <p><span>Wartość</span><span>567,00 zł</span></p>
+                <p class="rabat"><span>Rabat ODKRYWCA10 (10%)</span><span>−56,70 zł</span></p>
+                <p class="suma"><span>Suma</span><span>510,30 zł</span></p>
+                <button type="button" class="duzy" style="margin-top:8px">Zamawiam</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <p class="ds-uwaga">Dziś suma to jeden napis „Suma: 510,30 zł” (<code>data-testid="cart-total"</code>), testy sprawdzają cały tekst. Przy dwóch kolumnach (etykieta i kwota) trzeba zostawić ten sam tekst w elemencie z <code>data-testid</code> albo poprawić asercje. Przycisk „Zamawiam” jest tylko w makiecie.</p>
+    </section>
+
+    <section class="ds-sekcja" id="ekran-zgloszenie">
+      <h2>Ekran: Zgłoszenie</h2>
+      <div class="ds-ekran">
+        <div class="ds-pasek"><i></i><i></i><i></i><span>localhost:3000/zgloszenie</span></div>
+        <header class="top"><a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+          <nav aria-label="wzór"><a href="#">Pakowanie</a><a href="#">Sklep</a><a href="#" aria-current="page">Zgłoszenie</a><a href="#">Wsparcie</a></nav>
+          <div class="narzedzia"><a class="koszyk-link" href="#"><svg><use href="#i-koszyk"/></svg><span class="napis">Koszyk</span><span class="badge">0</span></a><a class="button maly" href="#">Zaloguj</a></div></header>
+        <main>
+          <div class="ds-dwie" style="grid-template-columns:1fr 1fr">
+            <div>
+              <div class="naglowek-strony"><h1>Zgłoszenie na wyprawę</h1><p class="opis">Szukamy archeologów, fotografów i wolontariuszy na sezon 2027. Odpowiadamy w ciągu tygodnia.</p></div>
+              <div class="panel">
+                <form class="formularz" onsubmit="return false" style="max-width:none">
+                  <label>Imię i nazwisko<input value="Ola Nowak"></label>
+                  <label>E-mail<input value="ola@" aria-invalid="true"><span class="blad-pola">Podaj poprawny adres e-mail.</span></label>
+                  <fieldset><legend>Rola w wyprawie</legend><label class="check"><input type="radio" name="ds-z" checked> Archeolog</label><label class="check"><input type="radio" name="ds-z"> Fotograf</label><label class="check"><input type="radio" name="ds-z"> Wolontariusz</label></fieldset>
+                  <label>Stanowisko<select><option>Biskupin (Polska)</option></select></label>
+                  <label>Data wyjazdu<input type="date" value="2027-06-01"></label>
+                  <label class="check"><input type="checkbox"> Akceptuję regulamin wyprawy</label>
+                  <div><button type="submit" class="duzy">Wyślij zgłoszenie</button></div>
+                </form>
+              </div>
+            </div>
+            <div class="panel potwierdzenie" style="align-self:start;margin-top:0">
+              <span class="znak"><svg><use href="#i-ok"/></svg></span>
+              <h2 style="margin:0">Zgłoszenie przyjęte</h2>
+              <span class="numer">1001</span>
+              <p style="margin:0;color:var(--tekst-2)">Odezwiemy się mailowo przed wyjazdem.</p>
+              <p class="ds-uwaga">Ekran po wysłaniu (tu obok formularza tylko do porównania).</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="ds-sekcja" id="ekran-teren">
+      <h2>Ekran: Teren</h2>
+      <div class="ds-ekran">
+        <div class="ds-pasek"><i></i><i></i><i></i><span>localhost:3000/teren</span></div>
+        <header class="top"><a class="logo" href="#"><svg><use href="#i-logo"/></svg>Wyprawa</a>
+          <nav aria-label="wzór"><a href="#">Pakowanie</a><a href="#">Sklep</a><a href="#">Zgłoszenie</a><a href="#">Wsparcie</a><a href="#" aria-current="page">Teren</a><a href="#">Pracownia</a></nav>
+          <div class="narzedzia"><span class="konto"><span class="awatar">A</span><span>Anna</span><button type="button" class="link">Wyloguj</button></span></div></header>
+        <main>
+          <div class="naglowek-strony" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px"><div><h1>Teren</h1><p class="opis">Znaleziska ekipy z lokalizacją i zdjęciem.</p></div><a class="button drugorzedny" href="#"><svg><use href="#i-pobierz"/></svg>Import z CSV</a></div>
+          <div class="ds-dwie">
+            <section>
+              <h2>Znaleziska</h2>
+              <div class="tabela-ramka"><table class="tabela" aria-label="wzór">
+                <thead><tr><th>Zdjęcie</th><th>Nazwa</th><th>Stanowisko</th><th>Autor</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="brak-zdjecia"><svg><use href="#i-zdjecie"/></svg></span></td><td><strong>Grot strzały</strong></td><td><span class="etykieta">Biskupin</span></td><td>Ola Nowak</td></tr>
+                  <tr><td><span class="okladka o-europa" style="width:40px;height:40px;border-radius:6px"><span style="font-size:1rem">F</span></span></td><td><strong>Fragment naczynia</strong></td><td><span class="etykieta">Biskupin</span></td><td>Ola Nowak</td></tr>
+                  <tr><td><span class="okladka o-afryka" style="width:40px;height:40px;border-radius:6px"><span style="font-size:1rem">P</span></span></td><td><strong>Paciorek szklany</strong></td><td><span class="etykieta">Dolina Królów</span></td><td>Jan Kos</td></tr>
+                </tbody></table></div>
+            </section>
+            <section class="panel">
+              <h2 style="font-size:var(--t-xl)">Nowe znalezisko</h2>
+              <form class="formularz" onsubmit="return false">
+                <label>Nazwa<input></label>
+                <label>Stanowisko<select><option>Wybierz…</option></select></label>
+                <label>Opis<textarea rows="2"></textarea></label>
+                <label>Zdjęcie<input type="file"></label>
+                <button type="button" class="drugorzedny"><svg><use href="#i-pinezka"/></svg>Użyj mojej lokalizacji</button>
+                <button type="submit">Zapisz znalezisko</button>
+              </form>
+            </section>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ===== WDROŻENIE ===== -->
+    <section class="ds-sekcja" id="wdrozenie">
+      <h2>Wdrożenie w aplikacji</h2>
+      <p class="ds-opis">Po akceptacji wyglądu część „KOMPONENTY” z tego pliku zastępuje <code>app/web/src/style.css</code>. Komponenty Reacta zmieniają się tylko tam, gdzie dochodzi nowy element.</p>
+      <div class="panel">
+        <ol style="margin:0;padding-left:1.2em;display:grid;gap:8px">
+          <li><strong>Bez zmian dla testów:</strong> role, nazwy dostępne, <code>data-testid</code>, teksty przycisków i nagłówków zostają.</li>
+          <li><strong>Nowe w JSX:</strong> logo SVG, okładki kart (<code>.okladka</code>), <code>.narzedzia</code> w nagłówku, panel podsumowania koszyka, stopka.</li>
+          <li><strong>Do sprawdzenia:</strong> napis sumy w koszyku i licznik „Znaleziono” (jeśli zmieni się układ tekstu) oraz wzorce zrzutów ekranu z lekcji 5.4 (trzeba je wygenerować od nowa).</li>
+          <li><strong>Usterki:</strong> usterka „wygląd” (czerwona, duża cena na karcie repliki) musi dalej być widoczna na zrzucie.</li>
+        </ol>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+// palety i powtarzalne wzory budowane z jednej listy, żeby plik był krótszy
+const odcienie = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+const paleta = (id, nazwa, jasne) => {
+  document.getElementById(id).innerHTML = odcienie.map((o) => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(`--${nazwa}-${o}`).trim();
+    return `<div style="background:${v};color:${o >= jasne ? '#fff' : 'var(--kamien-800)'}"><b>${o}</b>${v}</div>`;
+  }).join('');
+};
+paleta('p-ochra', 'ochra', 500);
+paleta('p-kamien', 'kamien', 500);
+
+document.getElementById('ikony-lista').innerHTML = ['koszyk', 'szukaj', 'pinezka', 'plus', 'ok', 'info', 'uwaga', 'pobierz', 'zdjecie', 'plecak', 'serce', 'kosz', 'menu']
+  .map((n) => `<span style="display:grid;justify-items:center;gap:6px;font:11px var(--font-mono)"><svg width="24" height="24"><use href="#i-${n}"/></svg>${n}</span>`).join('');
+
+const repliki = [
+  ['Złota maska', 'Dolina Królów, Egipt', 'Afryka', 'afryka', 249],
+  ['Lama', 'Machu Picchu, Peru', 'Ameryka', 'ameryka', 69],
+  ['Rosetta', 'Rashid, Egipt', 'Afryka', 'afryka', 159],
+  ['Wojownik', 'Xi’an, Chiny', 'Azja', 'azja', 219],
+  ['Wieża', 'Biskupin, Polska', 'Europa', 'europa', 119],
+  ['Mechanizm', 'Antykithira, Grecja', 'Europa', 'europa', 299],
+];
+const zl = (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2 }) + ' zł';
+const karta = ([nazwa, miejsce, kont, klasa, cena]) => `<li class="karta">
+  <div class="okladka o-${klasa}"><span class="kontynent">${kont}</span><span>${nazwa[0]}</span></div>
+  <div class="tresc"><h2><a href="#">${nazwa}</a></h2><p class="miejsce"><svg><use href="#i-pinezka"/></svg>${miejsce}</p>
+  <div class="stopka-karty"><p class="cena">${zl(cena)}</p><button type="button" class="maly"><svg><use href="#i-plus"/></svg>Do koszyka</button></div></div></li>`;
+document.getElementById('karty-wzor').innerHTML = repliki.slice(0, 4).map(karta).join('');
+document.getElementById('karty-sklep').innerHTML = repliki.map(karta).join('');
+document.getElementById('karty-mini').innerHTML = repliki.slice(0, 2).map(karta).join('');
+</script>
+</body>
+</html>

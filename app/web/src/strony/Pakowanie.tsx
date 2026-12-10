@@ -1,6 +1,7 @@
 // Lista pakowania: rzeczy na wyprawę, dodawanie i odhaczanie spakowanych. Stan w localStorage (każdy test zaczyna od listy startowej).
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTytul } from '../App';
+import { Ikona } from '../Ikona';
 import { usterka } from '../usterki';
 
 interface Rzecz {
@@ -43,21 +44,31 @@ export function Pakowanie() {
 
   return (
     <>
-      <h1>Lista pakowania</h1>
-      <form className="filters" onSubmit={dodaj}>
+      <div className="naglowek-strony">
+        <h1>Lista pakowania</h1>
+        <p className="opis">Odhacz, co już jest w plecaku. Lista zostaje w tej przeglądarce.</p>
+      </div>
+      <div className="kolumna" style={{ maxWidth: 520 }}>
+      <form className="filters" onSubmit={dodaj} style={{ margin: 0 }}>
         <label>
           Rzecz <input name="rzecz" value={nowa} onChange={(e) => setNowa(e.target.value)} />
         </label>
-        <button type="submit">Dodaj</button>
+        <button type="submit">
+          <Ikona nazwa="plus" />
+          Dodaj
+        </button>
       </form>
       {blad && (
         <p className="blad" role="alert">
           {blad}
         </p>
       )}
-      <p data-testid="packed-count">
-        Spakowano {spakowane} z {liczone.length}
-      </p>
+      <div>
+        <p className="licznik" data-testid="packed-count">
+          Spakowano {spakowane} z {liczone.length}
+        </p>
+        <progress aria-label="Postęp pakowania" max={liczone.length || 1} value={spakowane} />
+      </div>
       <ul className="pakowanie" aria-label="Lista pakowania">
         {rzeczy.map((r) => (
           <li key={r.nazwa}>
@@ -67,6 +78,7 @@ export function Pakowanie() {
           </li>
         ))}
       </ul>
+      </div>
     </>
   );
 }

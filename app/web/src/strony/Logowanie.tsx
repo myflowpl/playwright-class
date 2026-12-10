@@ -23,8 +23,11 @@ export function Logowanie() {
 
   return (
     <>
-      <h1>Logowanie</h1>
-      <p>Teren i Pracownia są dostępne dla ekipy wyprawy po zalogowaniu.</p>
+      <div className="naglowek-strony">
+        <h1>Logowanie</h1>
+        <p className="opis">Teren i Pracownia są dostępne dla ekipy wyprawy po zalogowaniu.</p>
+      </div>
+      <div className="panel" style={{ maxWidth: 460 }}>
       <form className="formularz" onSubmit={wyslij}>
         <label>
           E-mail <input name="email" type="email" autoComplete="username" required />
@@ -38,11 +41,12 @@ export function Logowanie() {
           </p>
         )}
         <p>
-          <button type="submit" disabled={wysylanie}>
+          <button type="submit" className="duzy" disabled={wysylanie}>
             Zaloguj się
           </button>
         </p>
       </form>
+      </div>
     </>
   );
 }

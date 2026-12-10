@@ -2,6 +2,7 @@
 // i zapis przez API (/api/zgloszenia), które nadaje numer.
 import { useState, type FormEvent } from 'react';
 import { useTytul } from '../App';
+import { Ikona } from '../Ikona';
 import { usterka } from '../usterki';
 
 const ROLE = ['Archeolog', 'Fotograf', 'Wolontariusz'];
@@ -58,13 +59,16 @@ export function Zgloszenie() {
 
   if (numer) {
     return (
-      <>
+      <div className="panel potwierdzenie">
+        <span className="znak">
+          <Ikona nazwa="ok" />
+        </span>
         <h1>Zgłoszenie przyjęte</h1>
         <p>
-          Numer zgłoszenia: <strong data-testid="application-number">{numer}</strong>
+          Numer zgłoszenia: <strong className="numer" data-testid="application-number">{numer}</strong>
         </p>
         <p>Odezwiemy się mailowo przed wyjazdem.</p>
-      </>
+      </div>
     );
   }
 
@@ -79,7 +83,11 @@ export function Zgloszenie() {
 
   return (
     <>
-      <h1>Zgłoszenie na wyprawę</h1>
+      <div className="naglowek-strony">
+        <h1>Zgłoszenie na wyprawę</h1>
+        <p className="opis">Szukamy archeologów, fotografów i wolontariuszy na sezon 2027.</p>
+      </div>
+      <div className="panel" style={{ maxWidth: 560 }}>
       <form className="formularz" onSubmit={wyslij} noValidate>
         <label>
           Imię i nazwisko
@@ -125,11 +133,12 @@ export function Zgloszenie() {
           </p>
         )}
         <p>
-          <button type="submit" disabled={wysylanie}>
+          <button type="submit" className="duzy" disabled={wysylanie}>
             Wyślij zgłoszenie
           </button>
         </p>
       </form>
+      </div>
     </>
   );
 }

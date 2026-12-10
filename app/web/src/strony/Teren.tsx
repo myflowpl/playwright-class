@@ -2,6 +2,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Navigate } from 'react-router';
 import { useTytul } from '../App';
+import { Ikona } from '../Ikona';
 import { useSesja } from '../sesja';
 import { useToast } from '../Toast';
 import { usterka } from '../usterki';
@@ -112,10 +113,16 @@ export function Teren() {
 
   return (
     <>
-      <h1>Teren</h1>
+      <div className="naglowek-strony">
+        <h1>Teren</h1>
+        <p className="opis">Znaleziska ekipy z lokalizacją i zdjęciem.</p>
+      </div>
 
+      <div className="uklad-dwa">
+      <div className="kolumna">
       <section>
         <h2>Znaleziska</h2>
+        <div className="tabela-ramka">
         <table className="tabela" aria-label="Znaleziska" aria-busy={!lista}>
           <thead>
             <tr>
@@ -131,16 +138,42 @@ export function Teren() {
               <tr key={z.id}>
                 <td>{z.nazwa}</td>
                 <td>{z.stanowisko}</td>
-                <td>{wspolrzedne(z.szerokosc, z.dlugosc)}</td>
-                <td>{z.zdjecie ? <img className="miniatura" src={z.zdjecie} alt={`Zdjęcie: ${z.nazwa}`} /> : '–'}</td>
+                <td className="mono">{wspolrzedne(z.szerokosc, z.dlugosc)}</td>
+                <td>
+                  {z.zdjecie ? (
+                    <img className="miniatura" src={z.zdjecie} alt={`Zdjęcie: ${z.nazwa}`} />
+                  ) : (
+                    <span className="brak-zdjecia" title="Brak zdjęcia">
+                      <Ikona nazwa="zdjecie" />
+                    </span>
+                  )}
+                </td>
                 <td>{z.autor}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       </section>
 
-      <section>
+      <section className="panel">
+        <h2>Import z pliku CSV</h2>
+        <p className="miejsce">Pierwszy wiersz: nagłówek <code>nazwa;stanowisko;opis</code>, potem jedno znalezisko w wierszu.</p>
+        <form className="filters w-panelu" onSubmit={importuj}>
+          <label>
+            Plik CSV <input name="csv" type="file" accept=".csv,text/csv" />
+          </label>
+          <button type="submit" className="drugorzedny">
+            Importuj
+          </button>
+        </form>
+        <p className="wynik" data-testid="import-result" aria-live="polite">
+          {wynikImportu}
+        </p>
+      </section>
+      </div>
+
+      <section className="panel">
         <h2>Nowe znalezisko</h2>
         <form className="formularz" onSubmit={zapisz} key={formularz}>
           <label>
@@ -168,6 +201,7 @@ export function Teren() {
           )}
           <p className="lokalizacja">
             <button type="button" className="drugorzedny" onClick={uzyjLokalizacji}>
+              <Ikona nazwa="pinezka" />
               Użyj mojej lokalizacji
             </button>{' '}
             <span data-testid="find-location">{pozycja ? `Lokalizacja: ${wspolrzedne(pozycja.sz, pozycja.dl)}` : 'Lokalizacja: brak'}</span>
@@ -187,20 +221,7 @@ export function Teren() {
           </p>
         </form>
       </section>
-
-      <section>
-        <h2>Import z pliku CSV</h2>
-        <p className="miejsce">Pierwszy wiersz: nagłówek <code>nazwa;stanowisko;opis</code>, potem jedno znalezisko w wierszu.</p>
-        <form className="filters" onSubmit={importuj}>
-          <label>
-            Plik CSV <input name="csv" type="file" accept=".csv,text/csv" />
-          </label>
-          <button type="submit">Importuj</button>
-        </form>
-        <p data-testid="import-result" aria-live="polite">
-          {wynikImportu}
-        </p>
-      </section>
+      </div>
     </>
   );
 }

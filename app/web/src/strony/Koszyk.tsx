@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { api, zl } from '../api';
 import { useTytul } from '../App';
+import { Ikona, Okladka } from '../Ikona';
 import { koszyk, usePozycje } from '../koszyk';
 import { usterka } from '../usterki';
 
@@ -39,23 +40,34 @@ export function Koszyk() {
   if (pozycje.length === 0) {
     return (
       <>
-        <h1>Koszyk</h1>
-        <p>Koszyk jest pusty.</p>
-        <p>
-          <Link to="/sklep">Przejdź do sklepu</Link>
-        </p>
+        <div className="naglowek-strony">
+          <h1>Koszyk</h1>
+        </div>
+        <div className="pusto">
+          <Ikona nazwa="koszyk" />
+          <p>Koszyk jest pusty.</p>
+          <Link className="button" to="/sklep">
+            Przejdź do sklepu
+          </Link>
+        </div>
       </>
     );
   }
 
   return (
     <>
-      <h1>Koszyk</h1>
+      <div className="naglowek-strony">
+        <h1>Koszyk</h1>
+      </div>
+      <div className="uklad-dwa">
       <ul className="koszyk" aria-label="Pozycje w koszyku">
         {pozycje.map((p) => (
           <li key={p.slug}>
-            <h2>{p.nazwa}</h2>
-            <span className="cena-szt">{zl(p.cena)}</span>
+            <Okladka slug={p.slug} nazwa={p.nazwa} />
+            <div>
+              <h2>{p.nazwa}</h2>
+              <span className="cena-szt">{zl(p.cena)} / szt.</span>
+            </div>
             <label>
               Ilość
               <input
@@ -70,18 +82,22 @@ export function Koszyk() {
               />
             </label>
             <span className="wartosc">{zl(p.cena * p.ilosc)}</span>
-            <button type="button" className="drugorzedny" onClick={() => usun(p.slug, p.nazwa)}>
+            <button type="button" className="cichy maly" onClick={() => usun(p.slug, p.nazwa)}>
+              <Ikona nazwa="kosz" />
               Usuń
             </button>
           </li>
         ))}
       </ul>
 
-      <form className="filters" onSubmit={zastosuj}>
+      <div className="kolumna">
+      <form className="filters" onSubmit={zastosuj} style={{ margin: 0 }}>
         <label>
           Kod rabatowy <input name="kod" value={kod} onChange={(e) => setKod(e.target.value)} />
         </label>
-        <button type="submit">Zastosuj</button>
+        <button type="submit" className="drugorzedny">
+          Zastosuj
+        </button>
       </form>
       {blad && (
         <p className="blad" role="alert">
@@ -90,14 +106,23 @@ export function Koszyk() {
       )}
 
       <div className="podsumowanie">
+        <p>
+          <span>Wartość</span> <span>{zl(wartosc)}</span>
+        </p>
         {rabat && (
-          <p data-testid="cart-discount">
-            Rabat {rabat.kod} ({rabat.procent}%): −{zl(obnizka)}
+          <p className="rabat" data-testid="cart-discount">
+            <span>
+              Rabat {rabat.kod} ({rabat.procent}%):
+            </span>{' '}
+            <span>−{zl(obnizka)}</span>
           </p>
         )}
+        {/* jeden napis „Suma: 338,00 zł” (testy sprawdzają cały tekst); spacja między częściami zostaje w tekście */}
         <p className="suma" data-testid="cart-total">
-          Suma: {zl(wartosc - obnizka)}
+          <span>Suma:</span> <span>{zl(wartosc - obnizka)}</span>
         </p>
+      </div>
+      </div>
       </div>
     </>
   );

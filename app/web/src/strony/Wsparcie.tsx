@@ -2,6 +2,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { zl } from '../api';
 import { useTytul } from '../App';
+import { Ikona } from '../Ikona';
 import { usterka } from '../usterki';
 
 interface Zbiorka {
@@ -49,33 +50,45 @@ export function Wsparcie() {
 
   return (
     <>
-      <h1>Wsparcie wyprawy</h1>
-      <p>Fundatorzy finansują sezon wykopalisk. Każda wpłata przybliża wyjazd.</p>
-      {zbiorka && (
-        <div className="zbiorka">
-          <progress aria-label="Zbiórka" max={zbiorka.cel} value={zbiorka.zebrano} />
-          <p data-testid="funding-total">
-            Zebrano {zl(zbiorka.zebrano)} z {zl(zbiorka.cel)}
+      <div className="naglowek-strony">
+        <h1>Wsparcie wyprawy</h1>
+        <p className="opis">Fundatorzy finansują sezon wykopalisk. Każda wpłata przybliża wyjazd.</p>
+      </div>
+      <div className="uklad-dwa" style={{ gridTemplateColumns: 'minmax(0, 480px) minmax(0, 440px)' }}>
+        <div className="panel zbiorka">
+          <span className="etykieta oaza" style={{ justifySelf: 'start' }}>
+            Sezon 2027
+          </span>
+          {zbiorka && (
+            <>
+              <progress aria-label="Zbiórka" max={zbiorka.cel} value={zbiorka.zebrano} />
+              <p className="licznik" data-testid="funding-total" style={{ margin: 0 }}>
+                Zebrano {zl(zbiorka.zebrano)} z {zl(zbiorka.cel)}
+              </p>
+            </>
+          )}
+          <form className="filters w-panelu" onSubmit={wplac}>
+            <label>
+              Kwota wpłaty <input name="kwota" type="number" min={1} defaultValue={50} />
+            </label>
+            <button type="submit">
+              <Ikona nazwa="serce" />
+              Wpłać
+            </button>
+          </form>
+          <p style={{ margin: 0, fontSize: 'var(--t-sm)' }}>
+            <a href="/regulamin" target="_blank" rel="noopener">
+              Regulamin zbiórki
+            </a>
           </p>
         </div>
-      )}
-
-      <form className="filters" onSubmit={wplac}>
-        <label>
-          Kwota wpłaty <input name="kwota" type="number" min={1} defaultValue={50} />
-        </label>
-        <button type="submit">Wpłać</button>
-      </form>
-      <p>
-        <a href="/regulamin" target="_blank" rel="noopener">
-          Regulamin zbiórki
-        </a>
-      </p>
-
-      {platnosc !== null && <iframe className="bank" title="Bank" src={`/bank?kwota=${platnosc}`} />}
-      <p data-testid="payment-result" aria-live="polite">
-        {wynik}
-      </p>
+        <div>
+          {platnosc !== null && <iframe className="bank" title="Bank" src={`/bank?kwota=${platnosc}`} />}
+          <p className="wynik" data-testid="payment-result" aria-live="polite">
+            {wynik}
+          </p>
+        </div>
+      </div>
     </>
   );
 }
@@ -84,8 +97,10 @@ export function Regulamin() {
   useTytul('Regulamin zbiórki · Wyprawa');
   return (
     <>
-      <h1>Regulamin zbiórki</h1>
-      <ol>
+      <div className="naglowek-strony">
+        <h1>Regulamin zbiórki</h1>
+      </div>
+      <ol className="panel" style={{ maxWidth: 560, paddingLeft: '2.5rem' }}>
         <li>Zbiórka finansuje sezon wykopalisk.</li>
         <li>Wpłaty przyjmujemy przez bank partnera.</li>
         <li>Fundatorzy dostają relacje z wyprawy.</li>
