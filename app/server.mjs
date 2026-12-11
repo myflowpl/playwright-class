@@ -225,7 +225,13 @@ app.use((err, req, res, next) => {
   res.status(500).json({ blad: 'Błąd serwera' });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, (blad) => {
+  if (blad?.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} jest zajęty przez inny program (albo Wyprawa już działa w innym terminalu).`);
+    console.error('Zamknij ten program albo uruchom Wyprawę na innym porcie: lekcja 1.2, ramka „Port 3000 zajęty?”.');
+    process.exit(1);
+  }
+  if (blad) throw blad;
   console.log(`Wyprawa: http://localhost:${PORT}`);
   if (globalne.size) console.log(`Usterki: ${[...globalne].join(', ')}`);
 });

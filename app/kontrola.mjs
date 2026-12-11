@@ -1,8 +1,9 @@
 // Kontrola lotu: czy Twoje testy z lekcji wykrywają usterki Wyprawy. Uruchom: npm run kontrola 2.3
-// Używa działającej Wyprawy (adres z BASE_URL albo http://localhost:3000), a gdy nie działa, sama ją uruchamia (npm start).
+// Używa działającej Wyprawy (adres z BASE_URL albo port ze skryptu start w package.json, domyślnie 3000),
+// a gdy nie działa, sama ją uruchamia (npm start).
 // Włącza w niej po kolei usterki lekcji, za każdym razem uruchamia testy z plików lekcji i na koniec wyłącza usterki.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { USTERKI } from './usterki.mjs';
 
 // pliki testów lekcji (i projekt z playwright.config.ts, w którym je uruchamiamy)
@@ -36,7 +37,16 @@ if (!lekcja) {
   console.log(`Podaj numer lekcji z Kontrolą lotu, np. npm run kontrola 2.3 (są: ${Object.keys(LEKCJE).join(', ')}).`);
   process.exit(1);
 }
-const ADRES = process.env.BASE_URL ?? 'http://localhost:3000';
+// port Wyprawy: gdy 3000 jest zajęty, kursant zmienia go w skrypcie start (lekcja 1.2), np. "node app/server.mjs --port=3100"
+function portZeStartu() {
+  try {
+    const start = JSON.parse(readFileSync('package.json', 'utf8')).scripts?.start ?? '';
+    return start.match(/--port[= ](\d+)/)?.[1] ?? '3000';
+  } catch {
+    return '3000';
+  }
+}
+const ADRES = process.env.BASE_URL ?? `http://localhost:${portZeStartu()}`;
 const projekt = lekcja.projekt ?? 'chromium';
 const usterki = lekcja.usterki
   ? lekcja.usterki.map((id) => [id, USTERKI[id]])
