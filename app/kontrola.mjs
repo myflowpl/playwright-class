@@ -37,7 +37,7 @@ if (!lekcja) {
   console.log(`Podaj numer lekcji z Kontrolą lotu, np. npm run kontrola 2.3 (są: ${Object.keys(LEKCJE).join(', ')}).`);
   process.exit(1);
 }
-// port Wyprawy: gdy 3000 jest zajęty, kursant zmienia go w skrypcie start (lekcja 1.2), np. "node app/server.mjs --port=3100"
+// port Wyprawy: gdy 3000 jest zajęty, kursant zmienia go w skrypcie start (lekcja 1.2), np. "node app/server.mjs --port=3001"
 function portZeStartu() {
   try {
     const start = JSON.parse(readFileSync('package.json', 'utf8')).scripts?.start ?? '';
