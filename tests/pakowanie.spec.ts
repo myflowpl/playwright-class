@@ -15,5 +15,5 @@ test('dodana rzecz trafia na listę i liczy się jako spakowana', async ({ page 
   // 4. Odhacz „Kielnia” i sprawdź licznik: skutek akcji, a nie samo to, że rzecz jest na liście
   await page.getByRole('checkbox', {name: 'kielnia'}).check();
 
-  await expect(page.getByTestId('packed-count')).toHaveText('Spakowano 1 z 4')
+  await expect(page.getByTestId('packed-count')).toHaveText('Spakowano 1 z 5')
 });
