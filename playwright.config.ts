@@ -9,6 +9,18 @@ export default defineConfig({
   // raport: lista w terminalu + raport HTML (npx playwright show-report)
   reporter: [['list'], ['html', { open: 'never' }]],
 
+  // wspólne ustawienia testów: adres Wyprawy, który Playwright dokleja do page.goto('/...')
+  use: {
+    baseURL: 'http://localhost:3000',
+  },
+
+  // Playwright sam uruchamia Wyprawę przed testami, a gdy już działa (npm start), używa jej (na CI zawsze świeża)
+  webServer: {
+    command: 'npm start',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
+
   // w czym uruchamiamy testy
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
