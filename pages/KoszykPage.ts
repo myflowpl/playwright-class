@@ -37,9 +37,12 @@ export class KoszykPage {
     async ustawIlosc(nazwa: string, ilosc: number) {
         await this.pozycja(nazwa).getByRole('spinbutton', { name: 'Ilość' }).fill(String(ilosc))
     }
-    
+
     async zastosujKod(kod: string) {
         await this.poleKodu.fill(kod);
         await this.przyciskZastosuj.click();
+    }
+    async zwiekszIloscStrzalka(nazwa: string) {
+        await this.pozycja(nazwa).getByRole('spinbutton', { name: 'Ilość' }).press('ArrowUp');
     }
 }

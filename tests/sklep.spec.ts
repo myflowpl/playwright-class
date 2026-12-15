@@ -32,3 +32,13 @@ test('filtr Ameryka pokazuje 3 repliki', async ({sklep}) => {
     await expect(sklep.licznikWynikow).toHaveText('Znaleziono: 3')
     await expect(sklep.karty).toHaveCount(3)
 });
+
+
+    test('Enter w wyszukiwarce szuka bez klikania', async ({ sklep }) => {
+        // 1. Otwórz sklep, wpisz „dzban” i naciśnij Enter
+        await sklep.otworz();
+        await sklep.szukajEnterem('dzban');
+
+        // 2. Sprawdź, że jest 1 wynik
+        await expect(sklep.licznikWynikow).toHaveText('Znaleziono: 1');
+    });

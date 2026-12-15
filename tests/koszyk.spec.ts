@@ -60,5 +60,14 @@ test.describe('Koszyk ze złotą maską i dzbanem', () => {
         await expect.soft(koszyk.suma).toHaveText('Suma: 338,00 zł');
 
     });
+
+    test('strzalka w gore w polu ilosc zwieksza sume', async ({ koszyk }) => {
+        // 1. Zastosuj nieznany
+        await koszyk.zwiekszIloscStrzalka('Dzban');
+
+        // 2. Sprawdź wiersz rabatu i sumę po rabacie
+        await expect(koszyk.suma).toHaveText('Suma: 427,00 zł');
+
+    });
 });
 

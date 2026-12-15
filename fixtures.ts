@@ -4,12 +4,14 @@ import { Naglowek } from './pages/Naglowek';
 import { ReplikaPage } from './pages/ReplikaPage';
 import { SklepPage } from './pages/SklepPage';
 import { KoszykPage } from './pages/KoszykPage';
+import { ZgloszeniePage } from './pages/ZgloszeniePage';
 
 type Strony = {
   naglowek: Naglowek;
   sklep: SklepPage;
   replika: ReplikaPage;
   koszyk: KoszykPage;
+  zgloszenie: ZgloszeniePage;
 };
 
 export const test = base.extend<Strony>({
@@ -27,6 +29,9 @@ export const test = base.extend<Strony>({
   },
   koszyk: async ({ page }, use) => {
     await use(new KoszykPage(page));
+  },
+  zgloszenie: async ({ page }, use) => {
+    await use(new ZgloszeniePage(page));
   },
 });
 

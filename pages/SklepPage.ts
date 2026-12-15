@@ -47,4 +47,9 @@ export class SklepPage {
     async otworzReplike(nazwa: string) {
         await this.page.getByRole('link', { name: nazwa}).click();
     }
+
+    async szukajEnterem(fraza: string) {
+        await this.poleSzukaj.pressSequentially(fraza);
+        await this.poleSzukaj.press('Enter');
+    }
 }
