@@ -79,4 +79,13 @@ test.describe('Zgłoszenie na wyprawę', () => {
         await expect(zgloszenie.potwierdzenie).toBeVisible();
     });
 
+    test('potwierdzenie wygląda jak wzorzec', { tag: '@wizualne' }, async ({ zgloszenie }) => {
+        // 1. Wyślij poprawne zgłoszenie
+        await zgloszenie.wypelnij(POPRAWNE);
+        await zgloszenie.wyslij();
+
+        // 2. Porównaj stronę ze wzorcem, z maską na numerze
+        await expect(zgloszenie.tresc).toHaveScreenshot('potwierdzenie.png', { mask: [zgloszenie.numer] });
+    });
+
 });

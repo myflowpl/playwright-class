@@ -24,6 +24,7 @@ export class ZgloszeniePage {
     readonly przyciskWyslij: Locator;
     readonly potwierdzenie: Locator;
     readonly numer: Locator;
+    readonly tresc: Locator;
 
     constructor(readonly page: Page) {
         this.imie = page.getByRole('textbox', { name: 'Imię i nazwisko' });
@@ -34,6 +35,7 @@ export class ZgloszeniePage {
         this.przyciskWyslij = page.getByRole('button', { name: 'Wyślij zgłoszenie' });
         this.potwierdzenie = page.getByRole('heading', { name: 'Zgłoszenie przyjęte' });
         this.numer = page.getByTestId('application-number');
+        this.tresc = page.getByRole('main');
     }
     async otworz() {
         await this.page.goto('/zgloszenie');

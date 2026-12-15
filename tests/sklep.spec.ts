@@ -84,9 +84,9 @@ test.describe('Sklep, gdy API odpowiada inaczej', () => {
             const odpowiedz = await route.fetch(); // oryginalny request i odpowiedz
             const dane = await odpowiedz.json();
 
-            dane.repliki = dane.repliki.map((r: Replika) => (r.slug === 'maska' ? {...r, cena: 1} : r));
+            dane.repliki = dane.repliki.map((r: Replika) => (r.slug === 'maska' ? { ...r, cena: 1 } : r));
 
-            await route.fulfill({response: odpowiedz, json: dane})
+            await route.fulfill({ response: odpowiedz, json: dane })
         })
 
         // 2. Otwórz sklep i sprawdź cene
@@ -95,7 +95,7 @@ test.describe('Sklep, gdy API odpowiada inaczej', () => {
         await expect(sklep.cena('Złota maska')).toHaveText('1,00 zł')
     });
 
-    test('najtansza replika z API jest do znalezienia w sklepie', async ({sklep, request}) => {
+    test('najtansza replika z API jest do znalezienia w sklepie', async ({ sklep, request }) => {
 
         // pobierz liste replik z API
         const odpoiwedz = await request.get('/api/repliki');
@@ -104,17 +104,25 @@ test.describe('Sklep, gdy API odpowiada inaczej', () => {
 
         const dane: unknown = await odpoiwedz.json();
 
-        if(!czyListaReplik(dane)) throw new Error('API zwrocilo dane w nieoczekiwanym ksztalcie');
+        if (!czyListaReplik(dane)) throw new Error('API zwrocilo dane w nieoczekiwanym ksztalcie');
 
         // wibierz najtansza replike
-        const sortFn = (a: Replika, b: Replika) => a.cena-b.cena;
+        const sortFn = (a: Replika, b: Replika) => a.cena - b.cena;
 
         const najtansza = dane.repliki.toSorted(sortFn)[0];
 
         // wyszukaj ja na sklepie
         await sklep.otworz();
         await sklep.szukaj(najtansza.nazwa);
-        
+
         await expect(sklep.licznikWynikow).toHaveText('Znaleziono: 1');
     });
+});
+
+// (Kurs: lekcja 5.4 Asercje wizualne) Wzorzec powstaje przy pierwszym uruchomieniu (--update-snapshots) w tests/sklep.spec.ts-snapshots/.
+test('karta repliki wygląda jak wzorzec', { tag: '@wizualne' }, async ({ replika }) => {
+    // 1. Otwórz kartę złotej maski i porównaj ją ze wzorcem
+    await replika.otworz('maska');
+
+    await expect(replika.karta).toHaveScreenshot('karta-zlotej-maski.png');
 });
