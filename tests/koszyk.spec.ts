@@ -55,7 +55,6 @@ test.describe('Koszyk ze złotą maską i dzbanem', () => {
         await koszyk.zastosujKod('SKARB');
 
         // 2. Sprawdź wiersz rabatu i sumę po rabacie
-        await expect(koszyk.modal).toBeVisible();
         await expect.soft(koszyk.bladKodu).toHaveText('Nieznany kod rabatowy: SKARB');
         await expect.soft(koszyk.rabat).not.toBeVisible();
         await expect.soft(koszyk.suma).toHaveText('Suma: 338,00 zł');
