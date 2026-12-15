@@ -23,9 +23,14 @@ export default defineConfig({
 
   // w czym uruchamiamy testy
   projects: [
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
     { 
       name: 'chromium', 
       use: { ...devices['Desktop Chrome'] } ,
+      dependencies: ['setup'],
       // retries: 0,
       // grepInvert: /@flaky/
     },
