@@ -23,6 +23,17 @@ export default defineConfig({
 
   // w czym uruchamiamy testy
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { 
+      name: 'chromium', 
+      use: { ...devices['Desktop Chrome'] } ,
+      // retries: 0,
+      // grepInvert: /@flaky/
+    },
+    // { 
+    //   name: 'chromium', 
+    //   use: { ...devices['Desktop Chrome'] } ,
+    //   retries: 3,
+    //   grep: /@flaky/
+    // },
   ],
 });

@@ -3,11 +3,13 @@ import { test as base, expect } from '@playwright/test';
 import { Naglowek } from './pages/Naglowek';
 import { ReplikaPage } from './pages/ReplikaPage';
 import { SklepPage } from './pages/SklepPage';
+import { KoszykPage } from './pages/KoszykPage';
 
 type Strony = {
   naglowek: Naglowek;
   sklep: SklepPage;
   replika: ReplikaPage;
+  koszyk: KoszykPage;
 };
 
 export const test = base.extend<Strony>({
@@ -22,6 +24,9 @@ export const test = base.extend<Strony>({
   },
   replika: async ({ page }, use) => {
     await use(new ReplikaPage(page));
+  },
+  koszyk: async ({ page }, use) => {
+    await use(new KoszykPage(page));
   },
 });
 
