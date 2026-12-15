@@ -5,6 +5,9 @@ import { ReplikaPage } from './pages/ReplikaPage';
 import { SklepPage } from './pages/SklepPage';
 import { KoszykPage } from './pages/KoszykPage';
 import { ZgloszeniePage } from './pages/ZgloszeniePage';
+import { LogowaniePage } from './pages/LogowaniePage';
+import { TerenPage } from './pages/TerenPage';
+import { PracowniaPage } from './pages/PracowniaPage';
 
 type Strony = {
   naglowek: Naglowek;
@@ -12,6 +15,9 @@ type Strony = {
   replika: ReplikaPage;
   koszyk: KoszykPage;
   zgloszenie: ZgloszeniePage;
+  logowanie: LogowaniePage;
+  teren: TerenPage;
+  pracownia: PracowniaPage;
 };
 
 export const test = base.extend<Strony>({
@@ -32,6 +38,15 @@ export const test = base.extend<Strony>({
   },
   zgloszenie: async ({ page }, use) => {
     await use(new ZgloszeniePage(page));
+  },
+  logowanie: async ({ page }, use) => {
+    await use(new LogowaniePage(page));
+  },
+  teren: async ({ page }, use) => {
+    await use(new TerenPage(page));
+  },
+  pracownia: async ({ page }, use) => {
+    await use(new PracowniaPage(page));
   },
 });
 
